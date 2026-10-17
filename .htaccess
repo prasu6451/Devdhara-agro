@@ -1,0 +1,79 @@
+# ==============================================================================
+# DevDharaAgro - Production Security & Clean Routing Configuration
+# Optimized for Hostinger (LiteSpeed / Apache) & Local Development
+# ==============================================================================
+
+# Ensure correct MIME types for CSS and JS
+<IfModule mod_mime.c>
+    AddType text/css .css
+    AddType application/javascript .js
+    AddType image/svg+xml .svg
+    AddType image/jpeg .jpeg .jpg
+    AddType image/png .png
+    AddType image/webp .webp
+</IfModule>
+
+# Disable directory browsing
+Options -Indexes
+
+# Block direct access to sensitive configuration and database storage files
+<FilesMatch "\.(sql|json|lock|log|env|rar|zip|bak|md|git)$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# 1. Block direct access to database folder and raw JSON data directory
+RewriteRule ^(database|backend/data) - [F,L,NC]
+
+# 2. Exclude backend API requests from any frontend rewrites
+RewriteCond %{REQUEST_URI} ^/(devdharaagro/)?backend/api [NC]
+RewriteRule ^ - [L]
+
+# 3. Direct pass-through for existing physical files and directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 4. Once rewritten to frontend or admin, stop rewriting (prevents LiteSpeed subrequest loops)
+RewriteRule ^(frontend|admin)/ - [L]
+
+# 5. Normalize /admin to /admin/
+RewriteCond %{REQUEST_URI} ^/(devdharaagro/)?admin$ [NC]
+RewriteCond %{REQUEST_URI} ^/(devdharaagro/)?
+RewriteRule ^admin$ /%1admin/ [R=301,L]
+
+# 6. Clean Page Routes - check root first, then frontend/
+RewriteRule ^products/?$ products.html [L,NC]
+RewriteRule ^consultation/?$ consultation.html [L,NC]
+RewriteRule ^machinery/?$ machinery.html [L,NC]
+RewriteRule ^account/?$ account.html [L,NC]
+
+# Also support if files are only in frontend/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^products/?$ frontend/products.html [L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^consultation/?$ frontend/consultation.html [L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^machinery/?$ frontend/machinery.html [L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^account/?$ frontend/account.html [L,NC]
+
+# 7. Asset paths fallback to frontend/ if not present in root
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^css/(.*)$ frontend/css/$1 [L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^js/(.*)$ frontend/js/$1 [L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^images/(.*)$ frontend/images/$1 [L,NC]
+
+# 8. Root domain route
+RewriteRule ^$ index.html [L]
+
+# 9. Fallback for clean sub-routes to universal router index.php (NEVER route static assets)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.(css|js|jpe?g|png|gif|svg|ico|webp|woff|woff2|ttf|eot|otf|map|json)$ [NC]
+RewriteRule ^(.*)$ index.php [L,QSA]

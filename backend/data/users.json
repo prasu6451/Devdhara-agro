@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "full_name": "John Doe",
+        "email": "john@example.com",
+        "phone": "+91 98765 43210",
+        "password_hash": "$2y$12$zoFKyHNKokYkTDNtyJXeveNksjcm3GMHHWAplY1\/9gKRy3.HPS6fa",
+        "address": "Farmhouse No. 12, Green Valley",
+        "city": "Jaipur",
+        "state": "Rajasthan",
+        "pincode": "302001",
+        "created_at": "2026-08-12 13:14:11"
+    },
+    {
+        "id": 2,
+        "full_name": "Suraj Parsi",
+        "email": "suraj@gmail.com",
+        "phone": "+919954722335",
+        "address": "Morigaon",
+        "city": "morigaon",
+        "state": "Assam",
+        "pincode": "782105",
+        "created_at": "2026-08-12 15:16:47",
+        "password_hash": "$2y$10$sBgp9HcodPuSdjtJarQ1burRvmTsN3JAJIJzOUamu2kFU5ZX0KWBK"
+    }
+]

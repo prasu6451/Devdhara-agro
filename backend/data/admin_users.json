@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@devdharaagro.com",
+        "password_hash": "$2y$12$zoFKyHNKokYkTDNtyJXeveNksjcm3GMHHWAplY1\/9gKRy3.HPS6fa",
+        "role": "superadmin",
+        "created_at": "2026-08-12 13:06:18"
+    }
+]

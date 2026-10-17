@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDharaAgro Admin Management Portal</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Admin Stylesheet with fallback -->
+    <link rel="stylesheet" href="css/admin.css" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='admin/css/admin.css';}">
+</head>
+
+<body>
+
+    <!-- =========================================================
+         LOGIN SCREEN OVERLAY
+    ========================================================= -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="../images/logo1.jpeg" alt="DevDhara Agro" class="admin-brand-logo admin-login-logo">
+                <h2>DevDharaAgro Admin</h2>
+                <p>Sign in to access your administrative dashboard</p>
+            </div>
+
+            <form id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="loginUsername" class="form-control" placeholder="Enter admin username"
+                            autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" class="form-control"
+                            placeholder="Enter admin password" autocomplete="new-password" required>
+                    </div>
+                </div>
+
+                <div id="loginErrorMsg" class="form-group hidden"
+                    style="color: #dc2626; font-size: 0.85rem; font-weight: 500;">
+                    <!-- Error text inserted via JS -->
+                </div>
+
+                <button type="submit" class="btn-primary" id="loginSubmitBtn">
+                    <span>Sign In to Dashboard</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN ADMIN APPLICATION INTERFACE
+    ========================================================= -->
+    <div id="appContainer" class="app-container hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header sidebar-header-logo">
+
+                <div>
+
+                    <div class="sidebar-sub">Admin Control Center</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main Navigation</div>
+
+                <a class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </div>
+                </a>
+
+                <a class="nav-item" data-tab="products" onclick="switchTab('products')">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>Products Catalog</span>
+                    </div>
+                </a>
+
+                <a class="nav-item" data-tab="machinery" onclick="switchTab('machinery')">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-tractor"></i>
+                        <span>Farm Machinery (Rent/Buy)</span>
+                    </div>
+                </a>
+
+                <a class="nav-item" data-tab="inquiries" onclick="switchTab('inquiries')">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                        <span>Customer Inquiries</span>
+                    </div>
+                    <span id="unreadInquiriesBadge" class="nav-badge">0</span>
+                </a>
+
+                <div class="nav-label" style="margin-top: 20px;">System & Tools</div>
+
+                <a class="nav-item" data-tab="database" onclick="switchTab('database')">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-database"></i>
+                        <span>Database & Sync</span>
+                    </div>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-details">
+                            <h4 id="userDisplayName">Administrator</h4>
+                            <span id="userRole">Super Admin</span>
+                        </div>
+                    </div>
+                    <button class="btn-logout-icon" title="Logout" onclick="handleLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <main class="main-wrapper">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="topbar-page-title">
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div id="dbStatusBadge" class="db-status-pill online">
+                        <div class="status-dot online" id="statusDot"></div>
+                        <span id="dbStatusText">MySQL Online</span>
+                    </div>
+
+                    <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+                        <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
+                        <span id="liveClock">--:--:--</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Body Content -->
+            <div class="content-body">
+
+                <!-- TAB 1: DASHBOARD OVERVIEW -->
+                <div id="tab-dashboard" class="tab-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon-box green">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Products</h3>
+                                <div class="stat-number" id="statTotalProducts">0</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-box" style="background-color: #ecfdf5; color: #059669;">
+                                <i class="fa-solid fa-tractor"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Machinery Fleet</h3>
+                                <div class="stat-number" id="statTotalMachinery">0</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-box orange">
+                                <i class="fa-solid fa-inbox"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Inquiries</h3>
+                                <div class="stat-number" id="statTotalInquiries">0</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-box blue">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>New Messages</h3>
+                                <div class="stat-number" id="statNewInquiries">0</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon-box purple">
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Database Status</h3>
+                                <div class="stat-number" id="statDbStatus" style="font-size: 1.1rem; color: #166534;">
+                                    Connected</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Quick Actions & Recent Feed -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title"><i class="fa-solid fa-bolt"
+                                    style="color: var(--accent); margin-right: 8px;"></i> Quick Actions</h2>
+                        </div>
+                        <div class="card-body" style="padding: 24px; display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn-primary" style="width: auto; padding: 10px 20px;"
+                                onclick="openProductModal()">
+                                <i class="fa-solid fa-plus"></i> Add New Product
+                            </button>
+                            <button class="btn-primary"
+                                style="width: auto; padding: 10px 20px; background-color: #0f766e;"
+                                onclick="openMachineryModal()">
+                                <i class="fa-solid fa-tractor"></i> Post Farm Machinery
+                            </button>
+                            <button class="btn-secondary btn-sm" style="padding: 10px 20px; font-size: 0.95rem;"
+                                onclick="switchTab('inquiries')">
+                                <i class="fa-solid fa-envelope"></i> Review Customer Inquiries
+                            </button>
+                            <button class="btn-secondary btn-sm" style="padding: 10px 20px; font-size: 0.95rem;"
+                                onclick="triggerDatabaseSetup()">
+                                <i class="fa-solid fa-rotate"></i> Run Database Setup / Sync
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Inquiries Feed</h2>
+                            <button class="btn-secondary btn-sm" onclick="switchTab('inquiries')">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Message Snippet</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentInquiriesTableBody">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading
+                                            recent inquiries...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PRODUCTS CATALOG -->
+                <div id="tab-products" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Agricultural Products Catalog</h2>
+                            <div class="card-actions">
+                                <input type="text" id="productSearchInput" class="form-control"
+                                    placeholder="Search products..." style="width: 220px; padding: 8px 14px;"
+                                    onkeyup="filterProducts()">
+                                <button class="btn-primary" style="width: auto; padding: 8px 16px; font-size: 0.9rem;"
+                                    onclick="openProductModal()">
+                                    <i class="fa-solid fa-plus"></i> Add Product
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Image</th>
+                                        <th>Product Name</th>
+                                        <th>Category</th>
+                                        <th>Price (₹)</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTableBody">
+                                    <tr>
+                                        <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading
+                                            products...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: FARM MACHINERY FLEET -->
+                <div id="tab-machinery" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Rent or Buy Farm Equipment Fleet</h2>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Post and
+                                    manage agricultural machinery available for rent or purchase on the Machinery
+                                    Support page.</p>
+                            </div>
+                            <div class="card-actions">
+                                <input type="text" id="machinerySearchInput" class="form-control"
+                                    placeholder="Search machinery..." style="width: 220px; padding: 8px 14px;"
+                                    onkeyup="filterMachinery()">
+                                <button class="btn-primary"
+                                    style="width: auto; padding: 8px 16px; font-size: 0.9rem; background-color: #0f766e;"
+                                    onclick="openMachineryModal()">
+                                    <i class="fa-solid fa-plus"></i> Post New Machine
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Image</th>
+                                        <th>Machine Name</th>
+                                        <th>Badge / Tag</th>
+                                        <th>Rent Rate (₹/day)</th>
+                                        <th>Buy Price (₹)</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="machineryTableBody">
+                                    <tr>
+                                        <td colspan="8" style="text-align: center; color: var(--text-muted);">Loading
+                                            machinery fleet...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CUSTOMER INQUIRIES -->
+                <div id="tab-inquiries" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Submitted Customer Inquiries</h2>
+                            <div class="card-actions">
+                                <select id="inquiryStatusFilter" class="form-control"
+                                    style="width: 160px; padding: 8px 14px;" onchange="renderInquiries()">
+                                    <option value="all">All Status</option>
+                                    <option value="new">New</option>
+                                    <option value="read">Read</option>
+                                    <option value="replied">Replied</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Submitted</th>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Message</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inquiriesTableBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center; color: var(--text-muted);">Loading
+                                            inquiries...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: DATABASE & SYSTEM -->
+                <div id="tab-database" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">MySQL Database & Storage Sync</h2>
+                        </div>
+                        <div class="card-body" style="padding: 24px;">
+                            <div
+                                style="background-color: #f8fafc; border: 1px solid var(--border-color); padding: 20px; border-radius: var(--radius-md); margin-bottom: 20px;">
+                                <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 8px;">Database Information
+                                </h3>
+                                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">
+                                    <strong>Database Name:</strong> devdharaagro &bull; <strong>Host:</strong>
+                                    localhost:3306
+                                </p>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">
+                                    The system automatically operates with MySQL database storage. If MySQL is
+                                    temporarily offline, the admin panel operates smoothly via local JSON sync fallback!
+                                </p>
+                            </div>
+
+                            <button class="btn-primary" style="width: auto; padding: 12px 24px;"
+                                onclick="triggerDatabaseSetup()">
+                                <i class="fa-solid fa-database"></i> Run Database Installer & Auto-Seed
+                            </button>
+
+                            <div id="dbSetupOutput" style="margin-top: 20px; display: none;"
+                                class="demo-credentials-box">
+                                <pre id="dbSetupJson"
+                                    style="font-family: monospace; font-size: 0.82rem; white-space: pre-wrap;"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- =========================================================
+         ADD / EDIT PRODUCT MODAL
+    ========================================================= -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Add New Product</h3>
+                <button class="modal-close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="modal-body">
+                    <input type="hidden" id="prodId">
+
+                    <div class="form-group">
+                        <label for="prodName">Product Name *</label>
+                        <input type="text" id="prodName" class="form-control" placeholder="e.g. Organic Wheat Seeds"
+                            required style="padding-left: 14px;">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="prodCategory">Category *</label>
+                            <select id="prodCategory" class="form-control" required style="padding-left: 14px;">
+                                <option value="Seeds">Seeds</option>
+                                <option value="Fertilizers">Fertilizers</option>
+                                <option value="Pesticides">Pesticides</option>
+                                <option value="Equipment">Equipment</option>
+                                <option value="Grains">Grains</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodPrice">Price (₹) <span style="font-weight:400; color: var(--text-muted); font-size:0.82em;">(optional)</span></label>
+                            <input type="text" inputmode="decimal" id="prodPrice" class="form-control" placeholder="e.g. 450.00 — leave blank if not applicable"
+                                style="padding-left: 14px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodImageUrl">Image URL</label>
+                        <input type="url" id="prodImageUrl" class="form-control"
+                            placeholder="https://images.unsplash.com/..." style="padding-left: 14px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodStatus">Status</label>
+                        <select id="prodStatus" class="form-control" style="padding-left: 14px;">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodDescription">Description *</label>
+                        <textarea id="prodDescription" class="form-control" rows="4"
+                            placeholder="Enter full product details..." required style="padding-left: 14px;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary btn-sm" style="padding: 10px 18px;"
+                        onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" style="width: auto; padding: 10px 20px;">Save
+                        Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ADD / EDIT MACHINERY MODAL (RENT OR BUY)
+    ========================================================= -->
+    <div id="machineryModal" class="modal-overlay">
+        <div class="modal-container" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3 id="machineryModalTitle">Post Farm Machinery (Rent or Buy)</h3>
+                <button class="modal-close-btn" onclick="closeMachineryModal()">&times;</button>
+            </div>
+            <form id="machineryForm">
+                <div class="modal-body">
+                    <input type="hidden" id="machId">
+
+                    <div class="form-group">
+                        <label for="machName">Machine Name *</label>
+                        <input type="text" id="machName" class="form-control"
+                            placeholder="e.g. DevDhara Smart Drone Sprayer (16L)" required style="padding-left: 14px;">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="machBadge">Badge / Feature Tag</label>
+                            <input type="text" id="machBadge" class="form-control"
+                                placeholder="e.g. Best Seller, Heavy Duty, High Tech" style="padding-left: 14px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="machStatus">Status</label>
+                            <select id="machStatus" class="form-control" style="padding-left: 14px;">
+                                <option value="active">Active (Visible in Fleet)</option>
+                                <option value="inactive">Inactive (Hidden)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="machRentPrice">Daily Rental Rate (₹/day) *</label>
+                            <input type="number" step="1" id="machRentPrice" class="form-control"
+                                placeholder="e.g. 2500" required style="padding-left: 14px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="machBuyPrice">Outright Purchase Price (₹) *</label>
+                            <input type="number" step="1" id="machBuyPrice" class="form-control"
+                                placeholder="e.g. 180000" required style="padding-left: 14px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="machImageUrl">Image URL</label>
+                        <input type="url" id="machImageUrl" class="form-control"
+                            placeholder="https://images.unsplash.com/..." style="padding-left: 14px;">
+                        <small
+                            style="color: var(--text-muted); font-size: 0.78rem; display: block; margin-top: 4px;">Leave
+                            blank to use default farm machinery image.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="machDescription">Specifications & Usage Details *</label>
+                        <textarea id="machDescription" class="form-control" rows="3"
+                            placeholder="Enter engine power, capacity, usage features, warranty..." required
+                            style="padding-left: 14px;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary btn-sm" style="padding: 10px 18px;"
+                        onclick="closeMachineryModal()">Cancel</button>
+                    <button type="submit" class="btn-primary"
+                        style="width: auto; padding: 10px 20px; background-color: #0f766e;">Save Machine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW INQUIRY DETAIL MODAL
+    ========================================================= -->
+    <div id="inquiryModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Inquiry Details</h3>
+                <button class="modal-close-btn" onclick="closeInquiryModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="inquiryModalBody">
+                <!-- Inquiry content dynamically inserted via JS -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary btn-sm" style="padding: 10px 18px;"
+                    onclick="closeInquiryModal()">Close</button>
+                <button type="button" class="btn-primary" style="width: auto; padding: 10px 20px;"
+                    onclick="saveInquiryStatus()">Save Updates</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Admin Logic JavaScript with fallback -->
+    <script src="js/admin.js" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='admin/js/admin.js';}"></script>
+</body>
+
+</html>
