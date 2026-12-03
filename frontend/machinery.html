@@ -3,25 +3,75 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Base Route Handling for clean URLs & file manager shielding -->
+    <!-- Base Route Handling for clean URLs & any deployment folder -->
     <script>
         (function () {
             var p = window.location.pathname;
-            var b = '/';
-            if (p.indexOf('/devdharaagro/frontend') !== -1) {
-                b = '/devdharaagro/frontend/';
-            } else if (p.indexOf('/devdharaagro') !== -1) {
-                b = '/devdharaagro/';
-            } else if (p.indexOf('/frontend') !== -1) {
-                b = '/frontend/';
-            }
+            var b = p.replace(/\/frontend(\/.*)?$/i, '/')
+                     .replace(/\/(index|products|consultation|machinery|account)(\.html)?\/?$/i, '/');
+            if (!b.endsWith('/')) b += '/';
             document.write('<base href="' + b + '">');
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Machinery Rental &amp; Sales — Kisan Drone, Tractor, Harvester | DevDharaAgro</title>
     <meta name="description"
-        content="DevDharaAgro Machinery Support - Rent and buy agricultural equipment, smart drone sprayers, tractors, harvesters, dynamic rent calculator, and 24/7 field service tickets.">
-    <title>Machinery Support & Equipment Rental | DevDharaAgro</title>
+        content="Rent or buy modern agricultural machinery from DevDharaAgro: Kisan Smart Drone Sprayer, 45 HP Compact Tractor, Combined Paddy Harvester, Power Rotary Tiller, Laser Land Leveler, Automatic Drip Line Layer, plus 24/7 field breakdown support.">
+    <meta name="keywords"
+        content="farm machinery rental Assam, Kisan drone sprayer India, compact tractor 45 HP rent, paddy harvester rental, rotary tiller rotavator, laser land leveler, drip line laying machine, agricultural equipment Guwahati, DevDharaAgro">
+    <meta name="author" content="DevDharaAgro Private Limited">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0f291e">
+    <meta name="geo.region" content="IN-AS">
+    <meta name="geo.placename" content="Guwahati, Assam, India">
+    <link rel="icon" type="image/jpeg" href="images/logo1.jpeg">
+    <link rel="apple-touch-icon" href="images/logo1.jpeg">
+    <link rel="canonical" href="https://devdharaagro.com/machinery">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DevDharaAgro">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://devdharaagro.com/machinery">
+    <meta property="og:title" content="Agricultural Machinery Fleet &amp; Equipment Rental | DevDharaAgro">
+    <meta property="og:description"
+        content="Rent or purchase Kisan drone sprayers, compact tractors, paddy harvesters, rotary tillers, and laser land levelers with 24/7 on-field technician support.">
+    <meta property="og:image" content="https://devdharaagro.com/images/mach-drone-sprayer.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Farm Machinery Rental &amp; Field Support | DevDharaAgro">
+    <meta name="twitter:description"
+        content="Modern Indian farm machinery available for flexible daily rent or purchase with on-field mechanic dispatch.">
+    <meta name="twitter:image" content="https://devdharaagro.com/images/mach-drone-sprayer.jpg">
+
+    <!-- Schema.org JSON-LD (Service & BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "DevDharaAgro Agricultural Machinery Rental & Sales",
+                "serviceType": "Farm Equipment Rental & Field Technical Support",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "DevDharaAgro Private Limited",
+                    "url": "https://devdharaagro.com/"
+                },
+                "areaServed": "IN",
+                "url": "https://devdharaagro.com/machinery"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://devdharaagro.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Machinery Support", "item": "https://devdharaagro.com/machinery" }
+                ]
+            }
+        ]
+    }
+    </script>
 
     <!-- Preconnect & Google Fonts (Non-blocking, fast CDN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +81,8 @@
         rel="stylesheet">
 
     <!-- Premium Stylesheet with fallback for Hostinger & root deployment -->
-    <link rel="stylesheet" href="css/style.css"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='frontend/css/style.css';}else if(this.dataset.retry==1){this.dataset.retry=2;this.href='./css/style.css';}">
+    <link rel="stylesheet" href="frontend/css/style.css?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='css/style.css?v=20261204';}">
 </head>
 
 <body data-page="machinery">
@@ -106,22 +156,6 @@
         </span>
         <span>On-Field Mechanic Dispatch</span>
     </div>
-
-    <div class="banner-metric-item">
-        <span class="banner-metric-icon">
-            <!-- Replacement: Refresh arrows -->
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                 aria-hidden="true">
-                <path d="M20 7v5h-5"/>
-                <path d="M4 17v-5h5"/>
-                <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12"/>
-                <path d="M4 12l2.8 5a7 7 0 0 0 11.6-2"/>
-            </svg>
-        </span>
-        <span>Zero Downtime Replacement</span>
-    </div>
 </div>
 
         </div>
@@ -145,7 +179,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Best Seller</span>
-                        <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-drone-sprayer.jpg"
                             alt="Drone Sprayer" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -159,7 +193,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Heavy Duty</span>
-                        <img src="https://images.unsplash.com/photo-1594142393814-e58b3c7d66bf?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-compact-tractor.jpg"
                             alt="Compact Tractor" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -173,7 +207,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">High Tech</span>
-                        <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-paddy-harvester.jpg"
                             alt="Rice Harvester" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -187,7 +221,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Efficient</span>
-                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-rotary-tiller.jpg"
                             alt="Rotary Tiller" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -201,7 +235,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Water Saver</span>
-                        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-laser-leveler.jpg"
                             alt="Laser Land Leveler" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -215,7 +249,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Irrigation Tech</span>
-                        <img src="https://images.unsplash.com/photo-1463123081488-72993a2300e5?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-drip-layer.jpg"
                             alt="Drip Laying Machine" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -256,7 +290,7 @@
                         </div>
                         <div class="form-group">
                             <label for="support-contact-phone">Phone for Technician *</label>
-                            <input type="tel" id="support-contact-phone" placeholder="+91 98765 43210" required>
+                            <input type="tel" id="support-contact-phone" placeholder="+91 80110 44844" required>
                         </div>
                     </div>
                     <div class="form-group">
@@ -289,11 +323,6 @@
                         <h4 style="font-size: 1.1rem; color: #0f291e; margin-bottom: 8px;">Zero-Downtime Swaps</h4>
                         <p style="font-size: 0.88rem; color: #5e6b60; line-height: 1.5;">If a rented machine encounters an unserviceable field fault, we dispatch a replacement machine within 12 hours.</p>
                     </div>
-                    <div style="padding: 20px; background: #fbfdfc; border-radius: 12px; border: 1px solid #edf2ef;">
-                        <div style="width: 44px; height: 44px; border-radius: 10px; background: rgba(15, 41, 30, 0.08); display: flex; align-items: center; justify-content: center; color: #0f291e; margin-bottom: 14px; font-size: 1.3rem;">💳</div>
-                        <h4 style="font-size: 1.1rem; color: #0f291e; margin-bottom: 8px;">Rent-to-Own Financing</h4>
-                        <p style="font-size: 0.88rem; color: #5e6b60; line-height: 1.5;">Apply 60% of all accumulated rental payments toward purchasing the machine outright at any time.</p>
-                    </div>
                 </div>
             </div>
 
@@ -304,8 +333,8 @@
                     <p style="color: #cbdad1; font-size: 0.92rem;">Direct line to our agricultural mechanics and logistics coordination office.</p>
                 </div>
                 <div>
-                    <a href="tel:+919876543210" class="btn-primary" style="background: #dfb77e; color: #0f291e; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
-                        📞 Call Field Desk (+91 98765 43210)
+                    <a href="tel:+918011044844" class="btn-primary" style="background: #dfb77e; color: #0f291e; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+                        📞 Call Field Desk (+91 80110 44844)
                     </a>
                 </div>
             </div>
@@ -348,7 +377,7 @@
                     </div>
                     <div class="form-group">
                         <label for="cart-phone">Phone Number *</label>
-                        <input type="tel" id="cart-phone" required placeholder="+91 98765 43210">
+                        <input type="tel" id="cart-phone" required placeholder="+91 80110 44844">
                     </div>
                 </div>
                 <div class="form-group">
@@ -387,7 +416,7 @@
                 </div>
                 <div class="auth-form-group">
                     <label for="cust-login-password">Password</label>
-                    <input type="password" id="cust-login-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    <input type="password" id="cust-login-password" placeholder="••••••••"
                         autocomplete="new-password" required>
                 </div>
                 <div id="login-error-alert" class="auth-alert-msg hidden"></div>
@@ -419,7 +448,7 @@
                     </div>
                     <div class="auth-form-group">
                         <label for="reg-phone">Phone Number *</label>
-                        <input type="tel" id="reg-phone" placeholder="9876543210" autocomplete="off" required>
+                        <input type="tel" id="reg-phone" placeholder="8011044844" autocomplete="off" required>
                     </div>
                 </div>
                 <div class="auth-form-group">
@@ -467,11 +496,11 @@
 
     <!-- Frontend Interactive Script with fallback -->
     <!-- Centralized Components (Navbar + Footer) — EDIT in js/components.js -->
-    <script src="js/components.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/components.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/components.js';}"></script>
+    <script src="frontend/js/components.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/components.js?v=20261204';}"></script>
     <!-- Frontend Interactive Scripts -->
-    <script src="js/app.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/app.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/app.js';}"></script>
+    <script src="frontend/js/app.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/app.js?v=20261204';}"></script>
 </body>
 
 </html>

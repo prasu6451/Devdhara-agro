@@ -25,6 +25,12 @@ if ($method === 'OPTIONS') {
     exit();
 }
 
+if (empty($_SESSION['admin_user'])) {
+    http_response_code(401);
+    echo json_encode(["status" => "error", "message" => "Admin authentication required."]);
+    exit();
+}
+
 $jsonFile = __DIR__ . '/../data/machinery.json';
 
 // Helper: read JSON fallback
@@ -79,7 +85,7 @@ if ($action === 'create') {
     $buyPrice = floatval($input['buy_price'] ?? 0);
     $description = trim($input['description'] ?? '');
     $imageUrl = trim($input['image_url'] ?? '');
-    $status = trim($input['status'] ?? 'active');
+    $status = in_array(trim($input['status'] ?? 'active'), ['active', 'inactive'], true) ? trim($input['status']) : 'active';
 
     if (empty($name) || $rentPrice <= 0 || $buyPrice <= 0) {
         http_response_code(400);
@@ -88,7 +94,7 @@ if ($action === 'create') {
     }
 
     if (empty($imageUrl)) {
-        $imageUrl = 'https://images.unsplash.com/photo-1594142393814-e58b3c7d66bf?auto=format&fit=crop&q=80&w=400';
+        $imageUrl = 'images/mach-compact-tractor.jpg';
     }
 
     try {
@@ -165,7 +171,7 @@ if ($action === 'update') {
     $buyPrice = floatval($input['buy_price'] ?? 0);
     $description = trim($input['description'] ?? '');
     $imageUrl = trim($input['image_url'] ?? '');
-    $status = trim($input['status'] ?? 'active');
+    $status = in_array(trim($input['status'] ?? 'active'), ['active', 'inactive'], true) ? trim($input['status']) : 'active';
 
     if ($id <= 0 || empty($name) || $rentPrice <= 0 || $buyPrice <= 0) {
         http_response_code(400);
@@ -174,7 +180,7 @@ if ($action === 'update') {
     }
 
     if (empty($imageUrl)) {
-        $imageUrl = 'https://images.unsplash.com/photo-1594142393814-e58b3c7d66bf?auto=format&fit=crop&q=80&w=400';
+        $imageUrl = 'images/mach-compact-tractor.jpg';
     }
 
     try {
@@ -276,4 +282,5 @@ if ($action === 'delete') {
     exit();
 }
 
+http_response_code(400);
 echo json_encode(["status" => "error", "message" => "Invalid action specified."]);

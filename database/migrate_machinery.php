@@ -30,7 +30,7 @@ try {
             'description' => 'Autonomous precision drone with 16L payload tank. Ideal for liquid foliar fertilizer and neem spray over 25 acres/day.',
             'rent_price' => 2500.00,
             'buy_price' => 180000.00,
-            'image_url' => 'https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=400',
+            'image_url' => 'images/mach-drone-sprayer.jpg',
             'status' => 'active'
         ],
         [
@@ -40,7 +40,7 @@ try {
             'description' => 'High torque fuel-efficient 4WD engine with exceptional wetland traction. Multi-speed PTO for rotavator and trolley.',
             'rent_price' => 4000.00,
             'buy_price' => 450000.00,
-            'image_url' => 'https://images.unsplash.com/photo-1594142393814-e58b3c7d66bf?auto=format&fit=crop&q=80&w=400',
+            'image_url' => 'images/mach-compact-tractor.jpg',
             'status' => 'active'
         ],
         [
@@ -50,7 +50,7 @@ try {
             'description' => 'High speed harvesting, threshing, and cleaning mechanism. Minimizes grain loss below 1.5% with rubber track mud mobility.',
             'rent_price' => 6000.00,
             'buy_price' => 720000.00,
-            'image_url' => 'https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&q=80&w=400',
+            'image_url' => 'images/mach-paddy-harvester.jpg',
             'status' => 'active'
         ],
         [
@@ -60,7 +60,7 @@ try {
             'description' => 'Hardened boron steel blades for pulverizing stubborn clods and incorporating organic green manure into seed beds.',
             'rent_price' => 1500.00,
             'buy_price' => 65000.00,
-            'image_url' => 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=400',
+            'image_url' => 'images/mach-rotary-tiller.jpg',
             'status' => 'active'
         ],
         [
@@ -70,7 +70,7 @@ try {
             'description' => 'Millimeter-accurate laser grade transmitter and hydraulic scraper. Reduces irrigation water usage by 25-30% across flat fields.',
             'rent_price' => 3000.00,
             'buy_price' => 320000.00,
-            'image_url' => 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400',
+            'image_url' => 'images/mach-laser-leveler.jpg',
             'status' => 'active'
         ],
         [
@@ -80,7 +80,7 @@ try {
             'description' => 'High speed mechanical lateral tube dispenser with simultaneous mulch film laying and bed forming for horticulture.',
             'rent_price' => 2000.00,
             'buy_price' => 140000.00,
-            'image_url' => 'https://images.unsplash.com/photo-1463123081488-72993a2300e5?auto=format&fit=crop&q=80&w=400',
+            'image_url' => 'images/mach-drip-layer.jpg',
             'status' => 'active'
         ]
     ];

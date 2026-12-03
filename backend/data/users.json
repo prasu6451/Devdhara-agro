@@ -4,7 +4,7 @@
         "full_name": "John Doe",
         "email": "john@example.com",
         "phone": "+91 98765 43210",
-        "password_hash": "$2y$12$zoFKyHNKokYkTDNtyJXeveNksjcm3GMHHWAplY1\/9gKRy3.HPS6fa",
+        "password_hash": "$2y$10$XhYzbIoCbSumzGzRBnmhOOI/KigatUo5lXpegxRFZgiQQG.RtkUC.",
         "address": "Farmhouse No. 12, Green Valley",
         "city": "Jaipur",
         "state": "Rajasthan",

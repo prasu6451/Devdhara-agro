@@ -115,17 +115,31 @@ try {
             <li>
                 <strong>GET Product List:</strong> 
                 <a href="api/get_products.php" target="_blank"><code>backend/api/get_products.php</code></a>
-                <br><span style="font-size: 0.9em; color: #666;">Fetches and lists agricultural products (falls back to mock data if DB is offline).</span>
+                <br><span style="font-size: 0.9em; color: #666;">Fetches active agricultural products (falls back to local JSON if DB is offline).</span>
+            </li>
+            <li style="margin-top: 15px;">
+                <strong>GET Machinery Fleet:</strong> 
+                <a href="api/get_machinery.php" target="_blank"><code>backend/api/get_machinery.php</code></a>
+                <br><span style="font-size: 0.9em; color: #666;">Fetches active farm machinery available for rent or purchase.</span>
             </li>
             <li style="margin-top: 15px;">
                 <strong>POST Submit Inquiry:</strong> 
                 <code>backend/api/submit_inquiry.php</code>
-                <br><span style="font-size: 0.9em; color: #666;">Accepts name, email, phone, and message. Saves to DB, or locally to a file if DB is offline.</span>
+                <br><span style="font-size: 0.9em; color: #666;">Accepts name, email, phone, and message. Saves to DB, or locally to JSON if DB is offline.</span>
+            </li>
+            <li style="margin-top: 15px;">
+                <strong>Customer Auth &amp; Profile:</strong> 
+                <code>backend/api/user_auth.php</code>
+                <br><span style="font-size: 0.9em; color: #666;">Handles registration, login, logout, profile updates, and inquiry history.</span>
+            </li>
+            <li style="margin-top: 15px;">
+                <strong>Admin Management APIs:</strong> 
+                <code>admin_auth.php</code>, <code>admin_stats.php</code>, <code>admin_products.php</code>, <code>admin_machinery.php</code>, <code>admin_inquiries.php</code>, <code>admin_users.php</code>, <code>admin_upload.php</code>, <code>admin_setup_db.php</code>
             </li>
         </ul>
         
         <p style="margin-top: 30px;">
-            <a href="../frontend/index.html">&larr; Go to Frontend Dashboard</a>
+            <a href="../">&larr; Go to Website</a> &nbsp;&bull;&nbsp; <a href="../admin/">Open Admin Panel &rarr;</a>
         </p>
 
         <div class="footer">

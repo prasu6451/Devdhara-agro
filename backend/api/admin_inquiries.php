@@ -25,6 +25,12 @@ if ($method === 'OPTIONS') {
     exit();
 }
 
+if (empty($_SESSION['admin_user'])) {
+    http_response_code(401);
+    echo json_encode(["status" => "error", "message" => "Admin authentication required."]);
+    exit();
+}
+
 $jsonFile = __DIR__ . '/../data/inquiries.json';
 
 // Helper: read JSON fallback
@@ -41,7 +47,7 @@ function saveJsonInquiries($jsonFile, $inquiries) {
     if (!file_exists($dir)) {
         mkdir($dir, 0777, true);
     }
-    file_put_contents($jsonFile, json_encode(array_values($inquiries), JSON_PRETTY_PRINT));
+    file_put_contents($jsonFile, json_encode(array_values($inquiries), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
 // --------------------------------------------------------
@@ -60,6 +66,20 @@ if ($action === 'list' || $method === 'GET') {
         ]);
     } catch (Exception $e) {
         $inquiries = getJsonInquiries($jsonFile);
+        $nextId = 1;
+        foreach ($inquiries as &$inq) {
+            if (empty($inq['id'])) {
+                $inq['id'] = $nextId;
+            }
+            $nextId = max($nextId, (int)$inq['id']) + 1;
+            if (empty($inq['status'])) {
+                $inq['status'] = 'new';
+            }
+        }
+        unset($inq);
+        usort($inquiries, function($a, $b) {
+            return (int)($b['id'] ?? 0) <=> (int)($a['id'] ?? 0);
+        });
         echo json_encode([
             "status" => "success",
             "source" => "json_fallback",
@@ -74,7 +94,8 @@ if ($action === 'list' || $method === 'GET') {
 // --------------------------------------------------------
 if ($action === 'update_status') {
     $id = intval($input['id'] ?? 0);
-    $status = trim($input['status'] ?? 'new'); // 'new', 'read', 'replied'
+    $rawStatus = trim($input['status'] ?? 'new');
+    $status = in_array($rawStatus, ['new', 'read', 'replied'], true) ? $rawStatus : 'new';
     $adminNotes = trim($input['admin_notes'] ?? '');
 
     if ($id <= 0) {
@@ -146,3 +167,6 @@ if ($action === 'delete') {
     ]);
     exit();
 }
+
+http_response_code(400);
+echo json_encode(["status" => "error", "message" => "Invalid action specified."]);

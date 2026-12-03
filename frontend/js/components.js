@@ -16,12 +16,12 @@ const DEVDHARA_SITE_CONFIG = {
         homeUrl: "./"
     },
     contact: {
-        phone: "+91 70029 22995",
-        phoneTel: "+91 80110 44844",
+        phone: "+91 80110 44844",
+        phoneTel: "+918011044844",
         email: "support@devdharaagro.com",
         hours: "Mon - Sat: 8:00 AM - 7:00 PM",
         addressHtml: "DevDharaAgro Agricultural Hub<br>Rukminigaon Guwahati",
-        adminUrl: "admin"
+        adminUrl: "admin/"
     },
     navigation: [
         {
@@ -67,7 +67,7 @@ const DEVDHARA_SITE_CONFIG = {
         { label: "Soil Health Testing", href: "consultation" },
         { label: "Machinery Rental", href: "machinery" },
         { label: "Technician Dispatch", href: "machinery" },
-        { label: "Staff Admin Portal", href: "admin" }
+        { label: "Staff Admin Portal", href: "admin/" }
     ],
     footerAbout: "Pioneering sustainable farming solutions with organic inputs, AI diagnostic intelligence, and modern agricultural equipment tailored for optimal crop yield.",
     legal: {
@@ -209,36 +209,29 @@ const DEVDHARA_SITE_CONFIG = {
 
         const drawerList = DEVDHARA_SITE_CONFIG.navigation.map(item => {
             const isActive = (item.navId === activeNav) ? 'active' : '';
-            return `<li><a href="${item.href}" class="drawer-link-item ${isActive}" data-nav="${item.navId}"><span class="drawer-link-icon">${item.icon}</span><span>${item.label}</span></a></li>`;
+            return `<li><a href="${item.href}" class="drawer-link-item ${isActive}" data-nav="${item.navId}">${item.label}</a></li>`;
         }).join('');
 
         return `
-        <!-- Mobile Navigation Drawer Overlay & Backdrop -->
+        <!-- Simple Lightweight Mobile Menu -->
         <div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
         <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation Menu">
             <div class="mobile-drawer-header">
                 <a href="${b.homeUrl}" class="drawer-brand" aria-label="${b.name}">
-                    <img src="${b.logoUrl}" alt="${b.name}" class="nav-brand-img" style="height: 38px;" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${b.logoFallback}';}">
+                    <img src="${b.logoUrl}" alt="${b.name}" class="drawer-logo-img" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='${b.logoFallback}';}">
                 </a>
-                <button type="button" class="btn-drawer-close" id="mobile-drawer-close" aria-label="Close navigation menu">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
+                <button type="button" class="btn-drawer-close" id="mobile-drawer-close" aria-label="Close navigation menu">&times;</button>
             </div>
 
-            <!-- Mobile Drawer Auth Card (Populated by app.js) -->
             <div class="mobile-drawer-auth" id="mobile-drawer-auth"></div>
 
-            <!-- Mobile Drawer Nav Links -->
             <ul class="mobile-drawer-links" id="mobile-drawer-links">
                 ${drawerList}
             </ul>
 
-            <!-- Mobile Drawer Footer Contact Quick Action -->
-            <div class="mobile-drawer-footer" style="padding: 16px 20px; border-top: 1px solid rgba(115, 180, 26, 0.15); margin-top: auto;">
-                <a href="tel:${c.phoneTel}" class="btn-header-cta" style="width: 100%; justify-content: center; padding: 10px 16px;">
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                    <span>Quick Call Helpline</span>
-                </a>
+            <div class="mobile-drawer-footer">
+                <a href="tel:${c.phoneTel}" class="drawer-simple-call">Call ${c.phone}</a>
+                <a href="${c.adminUrl}" class="drawer-staff-link">Staff Login</a>
             </div>
         </aside>`;
     }

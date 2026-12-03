@@ -41,7 +41,7 @@ function saveUsersJson($file, $users) {
     if (!file_exists($dir)) {
         mkdir($dir, 0777, true);
     }
-    file_put_contents($file, json_encode(array_values($users), JSON_PRETTY_PRINT));
+    file_put_contents($file, json_encode(array_values($users), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
 // Format user array for session/response (strips password hash)
@@ -162,15 +162,20 @@ if ($action === 'register') {
 
     // Fallback or Sync JSON
     $localUsers = getUsersJson($usersJsonFile);
-    foreach ($localUsers as $lu) {
-        if (strtolower($lu['email']) === $email) {
-            http_response_code(409);
-            echo json_encode(["status" => "error", "message" => "An account with this email already exists."]);
-            exit();
+    $existingLocalIndex = -1;
+    foreach ($localUsers as $idx => $lu) {
+        if (strtolower($lu['email'] ?? '') === $email) {
+            $existingLocalIndex = $idx;
+            break;
         }
     }
 
     if (!$dbSuccess) {
+        if ($existingLocalIndex !== -1) {
+            http_response_code(409);
+            echo json_encode(["status" => "error", "message" => "An account with this email already exists."]);
+            exit();
+        }
         $maxId = 0;
         foreach ($localUsers as $lu) {
             if (($lu['id'] ?? 0) > $maxId) $maxId = $lu['id'];
@@ -189,11 +194,17 @@ if ($action === 'register') {
         ];
     }
 
-    // Append to JSON fallback
-    $localUsers[] = array_merge($userRecord, ["password_hash" => $passwordHash]);
+    // Upsert into JSON fallback
+    $recordWithHash = array_merge($userRecord, ["password_hash" => $passwordHash]);
+    if ($existingLocalIndex !== -1) {
+        $localUsers[$existingLocalIndex] = $recordWithHash;
+    } else {
+        $localUsers[] = $recordWithHash;
+    }
     saveUsersJson($usersJsonFile, $localUsers);
 
     // Auto login
+    session_regenerate_id(true);
     $formatted = formatUserResponse($userRecord);
     $_SESSION['customer_user'] = $formatted;
 
@@ -254,6 +265,7 @@ if ($action === 'login') {
     }
 
     if ($matchedUser) {
+        session_regenerate_id(true);
         $formatted = formatUserResponse($matchedUser);
         $_SESSION['customer_user'] = $formatted;
         echo json_encode([
@@ -293,13 +305,14 @@ if ($action === 'update_profile') {
         exit();
     }
 
-    $userId = (int)$_SESSION['customer_user']['id'];
-    $fullName = trim($input['full_name'] ?? '');
-    $phone = trim($input['phone'] ?? '');
-    $address = trim($input['address'] ?? '');
-    $city = trim($input['city'] ?? '');
-    $state = trim($input['state'] ?? '');
-    $pincode = trim($input['pincode'] ?? '');
+    $currentUser = $_SESSION['customer_user'];
+    $userId = (int)$currentUser['id'];
+    $fullName = array_key_exists('full_name', $input) ? trim($input['full_name']) : ($currentUser['full_name'] ?? '');
+    $phone = array_key_exists('phone', $input) ? trim($input['phone']) : ($currentUser['phone'] ?? '');
+    $address = array_key_exists('address', $input) ? trim($input['address']) : ($currentUser['address'] ?? '');
+    $city = array_key_exists('city', $input) ? trim($input['city']) : ($currentUser['city'] ?? '');
+    $state = array_key_exists('state', $input) ? trim($input['state']) : ($currentUser['state'] ?? '');
+    $pincode = array_key_exists('pincode', $input) ? trim($input['pincode']) : ($currentUser['pincode'] ?? '');
     $newPassword = trim($input['new_password'] ?? '');
 
     if (empty($fullName)) {
@@ -378,23 +391,27 @@ if ($action === 'my_inquiries') {
         exit();
     }
 
+    $userId = (int)$_SESSION['customer_user']['id'];
     $email = strtolower($_SESSION['customer_user']['email']);
     $myInquiries = [];
 
     try {
         $db = getDBConnection();
-        $stmt = $db->prepare("SELECT * FROM inquiries WHERE LOWER(email) = :email ORDER BY id DESC");
-        $stmt->execute([':email' => $email]);
+        $stmt = $db->prepare("SELECT * FROM inquiries WHERE user_id = :uid OR LOWER(email) = :email ORDER BY id DESC");
+        $stmt->execute([':uid' => $userId, ':email' => $email]);
         $myInquiries = $stmt->fetchAll();
     } catch (Exception $e) {
         // Fallback to JSON
         if (file_exists($inquiriesJsonFile)) {
             $allInqs = json_decode(file_get_contents($inquiriesJsonFile), true) ?: [];
             foreach ($allInqs as $inq) {
-                if (strtolower($inq['email'] ?? '') === $email) {
+                if (strtolower($inq['email'] ?? '') === $email || (int)($inq['user_id'] ?? 0) === $userId) {
                     $myInquiries[] = $inq;
                 }
             }
+            usort($myInquiries, function($a, $b) {
+                return (int)($b['id'] ?? 0) <=> (int)($a['id'] ?? 0);
+            });
         }
     }
 
@@ -404,3 +421,6 @@ if ($action === 'my_inquiries') {
     ]);
     exit();
 }
+
+http_response_code(400);
+echo json_encode(["status" => "error", "message" => "Invalid action specified."]);

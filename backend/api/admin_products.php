@@ -25,7 +25,14 @@ if ($method === 'OPTIONS') {
     exit();
 }
 
+if (empty($_SESSION['admin_user'])) {
+    http_response_code(401);
+    echo json_encode(["status" => "error", "message" => "Admin authentication required."]);
+    exit();
+}
+
 $jsonFile = __DIR__ . '/../data/products.json';
+$defaultProductImage = 'images/prod-wheat-seeds.jpg';
 
 // Helper: read JSON fallback
 function getJsonProducts($jsonFile) {
@@ -41,7 +48,7 @@ function saveJsonProducts($jsonFile, $products) {
     if (!file_exists($dir)) {
         mkdir($dir, 0777, true);
     }
-    file_put_contents($jsonFile, json_encode(array_values($products), JSON_PRETTY_PRINT));
+    file_put_contents($jsonFile, json_encode(array_values($products), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
 // --------------------------------------------------------
@@ -86,7 +93,7 @@ if ($action === 'create') {
     $price = ($priceRaw !== null && $priceRaw !== '') ? floatval($priceRaw) : null;
     $description = trim($input['description'] ?? '');
     $imageUrl = trim($input['image_url'] ?? '');
-    $status = trim($input['status'] ?? 'active');
+    $status = in_array(trim($input['status'] ?? 'active'), ['active', 'inactive'], true) ? trim($input['status']) : 'active';
 
     if (empty($name) || empty($category)) {
         http_response_code(400);
@@ -95,7 +102,7 @@ if ($action === 'create') {
     }
 
     if (empty($imageUrl)) {
-        $imageUrl = 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400';
+        $imageUrl = $defaultProductImage;
     }
 
     try {
@@ -174,12 +181,16 @@ if ($action === 'update') {
     $price = ($priceRaw !== null && $priceRaw !== '') ? floatval($priceRaw) : null;
     $description = trim($input['description'] ?? '');
     $imageUrl = trim($input['image_url'] ?? '');
-    $status = trim($input['status'] ?? 'active');
+    $status = in_array(trim($input['status'] ?? 'active'), ['active', 'inactive'], true) ? trim($input['status']) : 'active';
 
     if ($id <= 0 || empty($name) || empty($category)) {
         http_response_code(400);
         echo json_encode(["status" => "error", "message" => "Valid product ID, name, and category are required."]);
         exit();
+    }
+
+    if (empty($imageUrl)) {
+        $imageUrl = $defaultProductImage;
     }
 
     try {
@@ -256,3 +267,6 @@ if ($action === 'delete') {
     ]);
     exit();
 }
+
+http_response_code(400);
+echo json_encode(["status" => "error", "message" => "Invalid action specified."]);

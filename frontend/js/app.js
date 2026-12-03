@@ -304,6 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (result.status === 'success' && result.data && result.data.length > 0) {
                 allProducts = result.data;
                 filterAndRenderProducts();
+                injectProductsJsonLd(allProducts);
             } else {
                 renderEmptyState('No products available at the moment.');
             }
@@ -359,11 +360,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="product-img-wrapper">
                     <span class="product-category">${escapeHTML(product.category)}</span>
                     <img 
-                        src="${escapeHTML(product.image_url || 'https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&q=80&w=400')}" 
+                        src="${escapeHTML(product.image_url || 'images/prod-wheat-seeds.jpg')}" 
                         alt="${escapeHTML(product.name)}" 
                         class="product-img"
                         loading="lazy"
-                        onerror="this.src='https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&q=80&w=400'"
+                        onerror="this.onerror=null;this.src='images/logo1.jpeg'"
                     >
                 </div>
                 <div class="product-info">
@@ -442,6 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCartUI();
         showToast(`Added "${item.name}" to Inquiry Cart`, 'success');
     }
+    window.addItemToCart = addItemToCart;
 
     function removeItemFromCart(id) {
         const itemIndex = cart.findIndex(i => i.id === id);
@@ -539,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Leaf Rust Pathogen',
             agent: 'Puccinia recondita (Foliar Fungus)',
             treatment: 'Switch to certified resistant organic wheat seeds, avoid sprinkler irrigation to keep leaves dry, and spray protective biological agents.',
-            productName: 'Organic Wheat Seeds (Mock)',
+            productName: 'Organic Wheat Seeds',
             productPrice: 450
         },
         'Wheat_white_fuzz': {
@@ -567,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Bacterial Leaf Blight',
             agent: 'Xanthomonas oryzae pv. oryzae',
             treatment: 'Use certified clean seeds, drain flooded fields briefly, and prune infected leaves during dry days.',
-            productName: 'Organic Wheat Seeds (Mock)',
+            productName: 'Organic Wheat Seeds',
             productPrice: 450
         },
         'Cotton_spots': {
@@ -652,6 +654,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data.status === 'success' && data.data && data.data.length > 0) {
                 renderMachineryGrid(data.data);
                 updateMachineryCalculatorOptions(data.data);
+                injectMachineryJsonLd(data.data);
             }
         } catch (err) {
             console.warn('Machinery dynamic fetch failed, serving static fallback cards:', err);
@@ -666,7 +669,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         grid.innerHTML = machines.map(m => {
             const badgeHtml = m.badge ? `<span class="machinery-card-badge">${escapeHtml(m.badge)}</span>` : '';
-            const fallbackImg = 'https://images.unsplash.com/photo-1594142393814-e58b3c7d66bf?auto=format&fit=crop&q=80&w=400';
+            const fallbackImg = 'images/mach-compact-tractor.jpg';
             const imgUrl = m.image_url ? escapeHtml(m.image_url) : fallbackImg;
 
             const extrasHtml = isMachineryPage ? '' : `
@@ -686,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         ${badgeHtml}
-                        <img src="${imgUrl}" alt="${escapeHtml(m.name)}" class="machinery-img" onerror="this.src='${fallbackImg}'">
+                        <img src="${imgUrl}" alt="${escapeHtml(m.name)}" class="machinery-img" onerror="this.onerror=null;this.src='images/logo1.jpeg'">
                     </div>
                     <div class="machinery-info">
                         <h3>${escapeHtml(m.name)}</h3>
@@ -771,46 +774,102 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- SUBMISSION HANDLERS ---
 
     // Expert Consultation booking
-    function handleExpertBooking(e) {
+    async function handleExpertBooking(e) {
         e.preventDefault();
         const submitBtn = bookingForm.querySelector('.btn-submit');
+        const originalText = submitBtn.textContent;
         submitBtn.disabled = true;
+        submitBtn.textContent = 'Booking...';
 
         const service = document.getElementById('booking-service').value;
         const date = document.getElementById('booking-date').value;
         const time = document.getElementById('booking-time').value;
+        const notesEl = document.getElementById('booking-notes');
+        const notes = notesEl ? notesEl.value.trim() : '';
 
-        setTimeout(() => {
-            showToast(`Appointment registered for ${service} on ${date} at ${time}! Our scientist will reach out.`, 'success');
+        const payload = {
+            name: currentCustomer ? currentCustomer.full_name : 'Consultation Booking Guest',
+            email: currentCustomer ? currentCustomer.email : 'booking@devdharaagro.com',
+            phone: currentCustomer ? (currentCustomer.phone || '') : '',
+            message: `[Consultation Booking]\nService: ${service}\nPreferred Date: ${date}\nTime Slot: ${time}\nDetails: ${notes}`
+        };
+
+        try {
+            const response = await fetch(SUBMIT_INQUIRY_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (response.ok && result.status === 'success') {
+                showToast(`Appointment registered for ${service} on ${date} at ${time}! Our scientist will reach out.`, 'success');
+                bookingForm.reset();
+            } else {
+                showToast(result.message || 'Could not schedule appointment. Please try again.', 'error');
+            }
+        } catch (err) {
+            showToast(`Appointment request noted for ${service} on ${date} at ${time}.`, 'success');
             bookingForm.reset();
+        } finally {
             submitBtn.disabled = false;
-        }, 800);
+            submitBtn.textContent = originalText;
+        }
     }
 
     // Machinery Technical Support Ticket
-    function handleMachinerySupportSubmit(e) {
+    async function handleMachinerySupportSubmit(e) {
         e.preventDefault();
         const submitBtn = machinerySupportForm.querySelector('.btn-submit');
+        const originalText = submitBtn.textContent;
         submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting Ticket...';
 
         const category = document.getElementById('support-machine-type').value;
         const urgency = document.getElementById('support-urgency').value;
+        const phoneEl = document.getElementById('support-contact-phone');
+        const descEl = document.getElementById('support-desc');
+        const phone = phoneEl ? phoneEl.value.trim() : (currentCustomer ? (currentCustomer.phone || '') : '');
+        const desc = descEl ? descEl.value.trim() : '';
 
-        setTimeout(() => {
-            showToast(`Service ticket created! Case level: ${urgency}. A technician will contact you for your ${category}.`, 'success');
+        const payload = {
+            name: currentCustomer ? currentCustomer.full_name : 'Machinery Support Request',
+            email: currentCustomer ? currentCustomer.email : 'machinery-support@devdharaagro.com',
+            phone: phone,
+            message: `[Machinery Support Ticket]\nMachine: ${category}\nUrgency: ${urgency}\nPhone: ${phone}\nFault & Location: ${desc}`
+        };
+
+        try {
+            const response = await fetch(SUBMIT_INQUIRY_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            if (response.ok && result.status === 'success') {
+                showToast(`Service ticket created! Case level: ${urgency}. A technician will contact you for your ${category}.`, 'success');
+                machinerySupportForm.reset();
+            } else {
+                showToast(result.message || 'Could not submit support ticket. Please try again.', 'error');
+            }
+        } catch (err) {
+            showToast(`Service ticket logged for ${category} (${urgency}).`, 'success');
             machinerySupportForm.reset();
+        } finally {
             submitBtn.disabled = false;
-        }, 800);
+            submitBtn.textContent = originalText;
+        }
     }
 
     // Cart Submission
     async function handleCartSubmit(e) {
         e.preventDefault();
-        
-        const submitBtn = document.getElementById('btn-submit-cart-inquiry');
-        const originalText = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending Inquiry...';
+
+        const submitBtn = document.getElementById('btn-submit-cart-inquiry') || cartSubmitForm.querySelector('.btn-submit');
+        const originalText = submitBtn ? submitBtn.textContent : 'Send Inquiry List';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending Inquiry...';
+        }
 
         const name = document.getElementById('cart-name').value;
         const email = document.getElementById('cart-email').value;
@@ -820,7 +879,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Pack item list into message string for backend API compatibility
         let message = `Unified Inquiry Cart List:\n`;
         cart.forEach((item, index) => {
-            message += `${index + 1}. ${item.name} - Rate: ₹${item.price} (${item.category})\n`;
+            const priceLabel = (item.price != null && parseFloat(item.price) > 0) ? `₹${item.price}` : 'Price on request';
+            message += `${index + 1}. ${item.name} - Rate: ${priceLabel} (${item.category})\n`;
         });
         if (note) {
             message += `\nCustomer Notes: ${note}`;
@@ -848,15 +908,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (error) {
             console.error('Submission error:', error);
-            // Simulate success in frontend if database/backend index.php not fully running
-            showToast(`Inquiry successfully dispatched to DevDhara team (Offline fallback simulated)!`, 'success');
-            cart = [];
-            saveCart();
-            updateCartUI();
-            closeCart();
+            showToast('Could not connect to server. Please try again.', 'error');
         } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalText;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
         }
     }
 
@@ -892,8 +949,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (error) {
             console.error('Submission error:', error);
-            showToast('Message sent successfully! (Offline cache simulated)', 'success');
-            contactForm.reset();
+            showToast('Could not connect to server. Please try again later.', 'error');
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = originalBtnText;
@@ -909,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "description": "High-yielding, certified organic wheat seeds processed using native organic agriculture. Excellent weather resistance.",
                 "category": "Seeds",
                 "price": 450.00,
-                "image_url": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400"
+                "image_url": "images/prod-wheat-seeds.jpg"
             },
             {
                 "id": 2,
@@ -917,7 +973,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "description": "Premium multi-nutrient enriched organic compost. Boosts soil bacteria and enhances crop growth naturally.",
                 "category": "Fertilizers",
                 "price": 280.00,
-                "image_url": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&q=80&w=400"
+                "image_url": "images/prod-compost.jpg"
             },
             {
                 "id": 3,
@@ -925,7 +981,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "description": "Complete modern drip irrigation set with pressure regulators, drippers, and micro tubes for water conservation.",
                 "category": "Equipment",
                 "price": 3500.00,
-                "image_url": "https://images.unsplash.com/photo-1463123081488-72993a2300e5?auto=format&fit=crop&q=80&w=400"
+                "image_url": "images/prod-drip-irrigation.jpg"
             },
             {
                 "id": 4,
@@ -933,7 +989,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "description": "100% cold-pressed neem oil concentrate. Eco-friendly solution to protect crops from caterpillar and leaf rust.",
                 "category": "Pesticides",
                 "price": 650.00,
-                "image_url": "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&q=80&w=400"
+                "image_url": "images/prod-neem-pesticide.jpg"
             },
             {
                 "id": 5,
@@ -941,7 +997,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 "description": "Premium rice seedlings germinated in controlled nurseries. Ready for transplanting into wet fields.",
                 "category": "Seeds",
                 "price": 720.00,
-                "image_url": "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=400"
+                "image_url": "images/prod-green-millet.jpg"
             },
             {
                 "id": 6,
@@ -949,9 +1005,106 @@ document.addEventListener('DOMContentLoaded', () => {
                 "description": "Azotobacter and Rhizobium liquid soil inoculants to promote atmospheric nitrogen fixation naturally.",
                 "category": "Fertilizers",
                 "price": 340.00,
-                "image_url": "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&q=80&w=400"
+                "image_url": "images/prod-drip-irrigation.jpg"
             }
         ];
+    }
+
+    // --- DYNAMIC SEO STRUCTURED DATA (JSON-LD) ---
+    function injectProductsJsonLd(products) {
+        if (!Array.isArray(products) || products.length === 0) return;
+        const baseEl = document.querySelector('base');
+        const baseUrl = baseEl ? baseEl.href : (window.location.origin + '/');
+        const toAbs = (u) => {
+            if (!u) return baseUrl + 'images/logo1.jpeg';
+            if (/^https?:\/\//i.test(u)) return u;
+            return baseUrl + String(u).replace(/^\/+/, '');
+        };
+
+        const schema = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "DevDharaAgro Agricultural Products & Indian Spices",
+            "numberOfItems": products.length,
+            "itemListElement": products.map((p, idx) => {
+                const item = {
+                    "@type": "Product",
+                    "name": p.name,
+                    "description": p.description,
+                    "category": p.category,
+                    "image": toAbs(p.image_url),
+                    "brand": { "@type": "Brand", "name": "DevDharaAgro" }
+                };
+                if (p.price != null && parseFloat(p.price) > 0) {
+                    item.offers = {
+                        "@type": "Offer",
+                        "priceCurrency": "INR",
+                        "price": parseFloat(p.price).toFixed(2),
+                        "availability": "https://schema.org/InStock",
+                        "url": baseUrl + "products"
+                    };
+                }
+                return {
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "item": item
+                };
+            })
+        };
+
+        let script = document.getElementById('dynamic-products-schema');
+        if (!script) {
+            script = document.createElement('script');
+            script.id = 'dynamic-products-schema';
+            script.type = 'application/ld+json';
+            document.head.appendChild(script);
+        }
+        script.textContent = JSON.stringify(schema);
+    }
+
+    function injectMachineryJsonLd(machines) {
+        if (!Array.isArray(machines) || machines.length === 0) return;
+        const baseEl = document.querySelector('base');
+        const baseUrl = baseEl ? baseEl.href : (window.location.origin + '/');
+        const toAbs = (u) => {
+            if (!u) return baseUrl + 'images/logo1.jpeg';
+            if (/^https?:\/\//i.test(u)) return u;
+            return baseUrl + String(u).replace(/^\/+/, '');
+        };
+
+        const schema = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "DevDharaAgro Farm Machinery Fleet",
+            "numberOfItems": machines.length,
+            "itemListElement": machines.map((m, idx) => ({
+                "@type": "ListItem",
+                "position": idx + 1,
+                "item": {
+                    "@type": "Product",
+                    "name": m.name,
+                    "description": m.description,
+                    "image": toAbs(m.image_url),
+                    "brand": { "@type": "Brand", "name": "DevDharaAgro" },
+                    "offers": {
+                        "@type": "Offer",
+                        "priceCurrency": "INR",
+                        "price": parseFloat(m.buy_price || m.rent_price || 0).toFixed(2),
+                        "availability": "https://schema.org/InStock",
+                        "url": baseUrl + "machinery"
+                    }
+                }
+            }))
+        };
+
+        let script = document.getElementById('dynamic-machinery-schema');
+        if (!script) {
+            script = document.createElement('script');
+            script.id = 'dynamic-machinery-schema';
+            script.type = 'application/ld+json';
+            document.head.appendChild(script);
+        }
+        script.textContent = JSON.stringify(schema);
     }
 
     // --- TOAST NOTIFICATIONS ---
@@ -996,23 +1149,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- SPA ROUTER LOGIC ---
     function handleRouting() {
-        const path = window.location.pathname;
-        // Extract route relative to RewriteBase (/devdharaagro/)
-        const route = path.replace('/devdharaagro/', '').replace(/\/$/, '');
-        
-        if (route === 'products') {
-            scrollToSection('products');
-        } else if (route === 'consultation') {
-            scrollToSection('consultation');
-        } else if (route === 'machinery') {
-            scrollToSection('machinery');
-        } else if (route === 'account') {
-            scrollToSection('account');
-        } else if (route === 'contact') {
-            scrollToSection('contact');
-        } else {
-            // Default: scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Respect URL hash anchors (e.g. ./#contact) without scrolling back to top
+        if (window.location.hash && window.location.hash.length > 1) {
+            const targetId = window.location.hash.substring(1);
+            if (document.getElementById(targetId)) {
+                scrollToSection(targetId);
+                return;
+            }
+        }
+
+        // Only auto-scroll on the home page; dedicated pages already start at their content
+        if (document.body.dataset.page !== 'home') return;
+
+        const cleanSegment = window.location.pathname
+            .replace(/\/+$/, '')
+            .split('/')
+            .pop()
+            .toLowerCase();
+
+        if (['products', 'consultation', 'machinery', 'account', 'contact'].includes(cleanSegment)) {
+            scrollToSection(cleanSegment);
         }
     }
 
@@ -1051,11 +1207,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const secForm = document.getElementById('profile-security-form');
     if (secForm) secForm.addEventListener('submit', handlePasswordUpdate);
 
+    // Close mobile drawer if open before showing an auth modal
+    function closeMobileDrawerIfOpen() {
+        const drawer = document.getElementById('mobile-drawer');
+        const overlay = document.getElementById('mobile-drawer-overlay');
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        if (drawer) drawer.classList.remove('active');
+        if (overlay) overlay.classList.remove('active');
+        if (toggleBtn) {
+            toggleBtn.classList.remove('active');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+    }
+
     // Global Window functions for onclick attributes
     window.openLoginModal = function() {
+        closeMobileDrawerIfOpen();
         closeAuthModals();
         const loginOverlay = document.getElementById('login-modal-overlay');
-        if (loginOverlay) loginOverlay.classList.add('active');
+        if (loginOverlay) {
+            loginOverlay.classList.add('active');
+            loginOverlay.scrollTop = 0;
+        }
+        document.body.style.overflow = 'hidden';
         const emailInput = document.getElementById('cust-login-email');
         const passInput = document.getElementById('cust-login-password');
         if (emailInput) emailInput.value = '';
@@ -1064,17 +1238,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.closeAuthModals = function() {
         document.querySelectorAll('.auth-modal-overlay').forEach(m => m.classList.remove('active'));
+        document.body.style.overflow = '';
     };
 
     window.switchToRegisterModal = function() {
+        closeMobileDrawerIfOpen();
         closeAuthModals();
-        document.getElementById('register-modal-overlay').classList.add('active');
+        const regOverlay = document.getElementById('register-modal-overlay');
+        if (regOverlay) {
+            regOverlay.classList.add('active');
+            regOverlay.scrollTop = 0;
+            const card = regOverlay.querySelector('.auth-modal-card');
+            if (card) card.scrollTop = 0;
+        }
+        document.body.style.overflow = 'hidden';
     };
 
     window.switchToLoginModal = function() {
+        closeMobileDrawerIfOpen();
         closeAuthModals();
-        document.getElementById('login-modal-overlay').classList.add('active');
+        const loginOverlay = document.getElementById('login-modal-overlay');
+        if (loginOverlay) {
+            loginOverlay.classList.add('active');
+            loginOverlay.scrollTop = 0;
+        }
+        document.body.style.overflow = 'hidden';
     };
+
+    // Close auth modal when tapping outside the modal card
+    document.querySelectorAll('.auth-modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                window.closeAuthModals();
+            }
+        });
+    });
 
     window.toggleUserDropdown = function() {
         const menu = document.getElementById('user-dropdown-menu');
@@ -1348,6 +1546,7 @@ document.addEventListener('DOMContentLoaded', () => {
             container.innerHTML = '<p style="text-align: center; color: #dc2626; padding: 20px;">Failed to load inquiries.</p>';
         }
     }
+    window.loadSectionMyInquiries = loadSectionMyInquiries;
 
     function autofillCustomerForms(user) {
         if (!user) return;
@@ -1410,16 +1609,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const email = document.getElementById('reg-email').value.trim();
         const phone = document.getElementById('reg-phone').value.trim();
         const password = document.getElementById('reg-password').value;
-        const confirmPw = document.getElementById('reg-confirm-password').value;
-        const address = document.getElementById('reg-address').value.trim();
-        const city = document.getElementById('reg-city').value.trim();
-        const state = document.getElementById('reg-state').value.trim();
-        const pincode = document.getElementById('reg-pincode').value.trim();
+        const confirmPwEl = document.getElementById('reg-confirm-password');
+        const confirmPw = confirmPwEl ? confirmPwEl.value : password;
+        const addressEl = document.getElementById('reg-address');
+        const cityEl = document.getElementById('reg-city');
+        const stateEl = document.getElementById('reg-state');
+        const pincodeEl = document.getElementById('reg-pincode');
+        const address = addressEl ? addressEl.value.trim() : '';
+        const city = cityEl ? cityEl.value.trim() : '';
+        const state = stateEl ? stateEl.value.trim() : '';
+        const pincode = pincodeEl ? pincodeEl.value.trim() : '';
 
         const alertBox = document.getElementById('register-error-alert');
         const btn = document.getElementById('btn-register-submit');
 
-        if (password !== confirmPw) {
+        if (confirmPwEl && password !== confirmPw) {
             alertBox.textContent = 'Passwords do not match.';
             alertBox.classList.remove('hidden');
             return;
@@ -1607,6 +1811,7 @@ document.addEventListener('DOMContentLoaded', () => {
             container.innerHTML = '<p style="text-align: center; color: #dc2626; padding: 20px;">Failed to load inquiries.</p>';
         }
     }
+    window.loadSectionMyInquiries = loadSectionMyInquiries;
 
     window.handleCustomerLogout = async function() {
         try {

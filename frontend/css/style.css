@@ -744,7 +744,7 @@ aside.mobile-drawer.active {
         display: flex;
     }
 
-    .btn-header-cta {
+    header.main-header .btn-header-cta {
         display: none !important;
     }
 
@@ -1685,15 +1685,13 @@ footer,
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(7, 25, 17, 0.65);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
     z-index: 9998;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.2s ease-out;
 }
 
 .mobile-drawer-overlay.active,
@@ -2109,7 +2107,7 @@ aside.mobile-drawer {
         display: none !important;
     }
 
-    .btn-header-cta {
+    header.main-header .btn-header-cta {
         display: none !important;
     }
 
@@ -2329,7 +2327,7 @@ aside.mobile-drawer {
 
 .search-box input {
     width: 100%;
-    padding: 12px 18px 12px 42px;
+    padding: 12px 18px;
     border: 1px solid var(--border-color);
     border-radius: 50px;
     font-size: 0.95rem;
@@ -3392,16 +3390,17 @@ body {
 .auth-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    z-index: 10000;
+    padding: 16px;
+    z-index: 10050;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .auth-modal-overlay.active {
@@ -3411,21 +3410,27 @@ body {
 
 .auth-modal-card {
     background: #ffffff;
-    border-radius: 20px;
+    border-radius: 18px;
     width: 100%;
     max-width: 440px;
-    padding: 32px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 28px;
+    margin: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     position: relative;
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
+    transform: translateY(12px);
+    transition: transform 0.2s ease;
 }
 
 .auth-modal-overlay.active .auth-modal-card {
     transform: translateY(0);
 }
 
-.auth-modal-close {
+.auth-modal-close,
+.btn-auth-close {
     position: absolute;
     top: 20px;
     right: 20px;
@@ -3443,7 +3448,8 @@ body {
     transition: background 0.2s;
 }
 
-.auth-modal-close:hover {
+.auth-modal-close:hover,
+.btn-auth-close:hover {
     background: #e2e8f0;
     color: #0f172a;
 }
@@ -3986,5 +3992,454 @@ header.header-scrolled .nav-brand-img {
     .mobile-drawer-auth .btn-user-auth > span {
         display: inline-flex !important;
         align-items: center !important;
+    }
+}
+
+/* ==========================================================================
+   SIMPLE, FAST, ZERO-LAG MOBILE NAVBAR & MENU
+   ========================================================================== */
+@media (max-width: 1024px) {
+    /* Solid lightweight header — no backdrop-filter blur to prevent scroll lag */
+    header.main-header {
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-bottom: 1px solid #e5ece8;
+        box-shadow: none !important;
+    }
+
+    header.main-header .nav-container {
+        min-height: 58px;
+        padding: 8px 14px !important;
+        gap: 8px;
+    }
+
+    header.main-header .nav-brand-img {
+        height: 36px !important;
+        max-height: 36px !important;
+    }
+
+    .nav-actions {
+        gap: 8px !important;
+        align-items: center;
+    }
+
+    .nav-cart-btn,
+    .mobile-menu-toggle,
+    .nav-actions > .user-auth-widget .btn-user-auth {
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+        border-radius: 8px !important;
+        border: 1px solid #dce5df !important;
+        background: #ffffff !important;
+        color: #0f291e !important;
+        box-shadow: none !important;
+        transition: none !important;
+    }
+
+    .mobile-menu-toggle {
+        gap: 4px !important;
+    }
+
+    .mobile-menu-toggle .bar {
+        width: 18px !important;
+        height: 2px !important;
+        border-radius: 2px !important;
+        background-color: #0f291e !important;
+        transition: transform 0.2s ease-out, opacity 0.2s ease-out !important;
+    }
+
+    .mobile-menu-toggle.active {
+        background: #f3f7f4 !important;
+        border-color: #cbd5cf !important;
+    }
+
+    .mobile-menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(6px) rotate(45deg) !important;
+        background-color: #0f291e !important;
+    }
+
+    .mobile-menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg) !important;
+        background-color: #0f291e !important;
+    }
+
+    /* Fast, smooth slide-in & slide-out drawer (no blur, zero abrupt vanish) */
+    .mobile-drawer-overlay {
+        background: rgba(0, 0, 0, 0.42) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.24s ease !important;
+    }
+
+    .mobile-drawer-overlay.active {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+
+    aside.mobile-drawer {
+        width: 280px !important;
+        max-width: 82vw !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        box-shadow: -4px 0 16px rgba(0, 0, 0, 0.12) !important;
+        transform: translate3d(100%, 0, 0) !important;
+        visibility: hidden !important;
+        pointer-events: none;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.26s !important;
+        will-change: transform;
+        overflow-y: auto !important;
+    }
+
+    aside.mobile-drawer.active {
+        transform: translate3d(0, 0, 0) !important;
+        visibility: visible !important;
+        pointer-events: auto;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+
+    .mobile-drawer-header {
+        background: #ffffff !important;
+        padding: 14px 16px !important;
+        border-bottom: 1px solid #e5ece8 !important;
+    }
+
+    .drawer-logo-img {
+        height: 32px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    .btn-drawer-close {
+        background: #f1f5f3 !important;
+        color: #0f291e !important;
+        border: none !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 8px !important;
+        font-size: 1.4rem;
+        line-height: 1;
+        transition: none !important;
+    }
+
+    .btn-drawer-close:hover {
+        transform: none !important;
+        background: #e5ece8 !important;
+        color: #0f291e !important;
+    }
+
+    .mobile-drawer-auth {
+        padding: 12px 16px !important;
+        background: #f8faf9 !important;
+        border-bottom: 1px solid #e5ece8 !important;
+    }
+
+    .mobile-drawer-links {
+        padding: 10px 12px !important;
+        gap: 2px !important;
+        flex: 1;
+    }
+
+    .drawer-link-item {
+        display: block !important;
+        padding: 11px 14px !important;
+        border-radius: 8px !important;
+        font-size: 0.94rem !important;
+        font-weight: 600 !important;
+        color: #1e2923 !important;
+        border: none !important;
+        transition: none !important;
+    }
+
+    .drawer-link-item.active {
+        background: #edf5ef !important;
+        color: #0f291e !important;
+        font-weight: 700 !important;
+        border-left: 3px solid #2e7d32 !important;
+    }
+
+    .mobile-drawer-footer {
+        padding: 14px 16px !important;
+        border-top: 1px solid #e5ece8 !important;
+        background: #ffffff !important;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: auto;
+    }
+
+    .drawer-simple-call {
+        display: block;
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #0f291e;
+        color: #ffffff !important;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .drawer-staff-link {
+        text-align: center;
+        color: #475569;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-utility-bar {
+        display: none !important;
+    }
+
+    header.main-header .nav-container {
+        min-height: 54px;
+        padding: 8px 12px !important;
+    }
+
+    header.main-header .nav-brand-img {
+        height: 32px !important;
+        max-height: 32px !important;
+    }
+}
+
+/* ==========================================================================
+   MOBILE 2-COLUMN SQUARE PRODUCT CATALOG GRID
+   ========================================================================== */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+
+    .product-card {
+        border-radius: 14px;
+        min-width: 0;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .product-img-wrapper {
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+    }
+
+    .product-category {
+        top: 8px;
+        left: 8px;
+        padding: 3px 9px;
+        font-size: 0.64rem;
+        max-width: calc(100% - 16px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-title {
+        font-size: 0.9rem;
+        line-height: 1.28;
+        margin-bottom: 5px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .product-desc {
+        font-size: 0.76rem;
+        line-height: 1.38;
+        margin-bottom: 10px;
+        -webkit-line-clamp: 2;
+    }
+
+    .product-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 8px;
+        margin-top: auto;
+    }
+
+    .product-price {
+        font-size: 0.95rem;
+        line-height: 1.2;
+    }
+
+    .product-footer .btn-buy {
+        width: 100%;
+        padding: 8px 10px;
+        font-size: 0.76rem;
+        border-radius: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-section {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .products-grid {
+        gap: 10px !important;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-title {
+        font-size: 0.84rem;
+    }
+
+    .product-desc {
+        font-size: 0.72rem;
+    }
+
+    .product-footer .btn-buy {
+        padding: 7px 8px;
+        font-size: 0.72rem;
+    }
+}
+
+/* ==========================================================================
+   MOBILE AUTH & REGISTRATION MODAL VISIBILITY FIX
+   ========================================================================== */
+@media (max-width: 640px) {
+    .auth-modal-overlay {
+        align-items: flex-start !important;
+        padding: 12px !important;
+    }
+
+    .auth-modal-card {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: calc(100dvh - 24px) !important;
+        padding: 22px 16px 20px !important;
+        border-radius: 16px !important;
+        margin: 0 !important;
+    }
+
+    .auth-modal-close,
+    .btn-auth-close {
+        top: 12px !important;
+        right: 12px !important;
+        width: 34px !important;
+        height: 34px !important;
+        z-index: 5;
+    }
+
+    .auth-modal-header {
+        margin-bottom: 16px !important;
+        padding-right: 28px;
+    }
+
+    .auth-modal-header h3 {
+        font-size: 1.18rem !important;
+    }
+
+    .auth-modal-header p {
+        font-size: 0.82rem !important;
+    }
+
+    .auth-logo-img {
+        height: 38px !important;
+    }
+
+    .auth-form-row {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+    }
+
+    .auth-form-group {
+        margin-bottom: 12px !important;
+    }
+
+    .auth-form-group input,
+    .auth-form-group textarea {
+        font-size: 16px !important;
+        padding: 10px 12px !important;
+    }
+
+    .btn-auth-submit {
+        padding: 12px 14px !important;
+        font-size: 0.95rem !important;
+    }
+
+    .auth-modal-footer {
+        margin-top: 14px !important;
+    }
+}
+
+/* ==========================================================================
+   REMOVE MOBILE BLUE TAP HIGHLIGHT & SMOOTH TOUCH INTERACTIONS
+   ========================================================================== */
+html,
+body,
+a,
+button,
+input,
+select,
+textarea,
+label,
+[role="button"],
+.nav-action-btn,
+.mobile-menu-toggle,
+.btn-user-auth,
+.drawer-link-item,
+.floating-cart-btn,
+.filter-tab {
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+a,
+button,
+[role="button"],
+.nav-action-btn,
+.mobile-menu-toggle,
+.btn-user-auth,
+.drawer-link-item,
+.floating-cart-btn,
+.filter-tab {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+.nav-action-btn:focus:not(:focus-visible),
+.mobile-menu-toggle:focus:not(:focus-visible),
+.btn-user-auth:focus:not(:focus-visible),
+.drawer-link-item:focus:not(:focus-visible),
+.floating-cart-btn:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+    .nav-cart-btn:active,
+    .mobile-menu-toggle:active,
+    .nav-actions > .user-auth-widget .btn-user-auth:active,
+    .btn-drawer-close:active {
+        background: #eef4f0 !important;
+        transform: scale(0.95);
+    }
+
+    .drawer-link-item:active {
+        background: #edf5ef !important;
     }
 }

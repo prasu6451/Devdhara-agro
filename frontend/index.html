@@ -3,25 +3,109 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Base Route Handling for clean URLs & file manager shielding -->
+    <!-- Base Route Handling for clean URLs & any deployment folder -->
     <script>
         (function () {
             var p = window.location.pathname;
-            var b = '/';
-            if (p.indexOf('/devdharaagro/frontend') !== -1) {
-                b = '/devdharaagro/frontend/';
-            } else if (p.indexOf('/devdharaagro') !== -1) {
-                b = '/devdharaagro/';
-            } else if (p.indexOf('/frontend') !== -1) {
-                b = '/frontend/';
-            }
+            var b = p.replace(/\/frontend(\/.*)?$/i, '/')
+                     .replace(/\/(index|products|consultation|machinery|account)(\.html)?\/?$/i, '/');
+            if (!b.endsWith('/')) b += '/';
             document.write('<base href="' + b + '">');
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDharaAgro | Organic Indian Spices, Seeds, Farming Consultation &amp; Machinery in Assam</title>
     <meta name="description"
-        content="DevDharaAgro - Premium organic seeds, natural compost fertilizers, and modern drip irrigation kits. Cultivate excellence with our sustainable farming solutions.">
-    <title>DevDharaAgro | Sustainable Farming & High Yield Agricultural Solutions</title>
+        content="DevDharaAgro (Guwahati, Assam) supplies farm-direct Indian organic spices including Lakadong turmeric, Bhut Jolokia King chilli, fresh &amp; dried ginger, black rice, large cardamom, black pepper, bay leaf, bamboo, organic seeds, AI Crop Doctor consultation, and farm machinery rental across India.">
+    <meta name="keywords"
+        content="DevDharaAgro, organic farming Assam, Guwahati agro hub, Lakadong turmeric, Bhut Jolokia King chilli, Assam black rice, fresh ginger wholesale India, dried ginger, large cardamom, black pepper, bay leaf tejpatta, cinnamon, star anise, mustard seeds, sesame, broom grass, bamboo supplier Assam, farm machinery rental India, AI crop doctor, soil health testing">
+    <meta name="author" content="DevDharaAgro Private Limited">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#0f291e">
+    <meta name="geo.region" content="IN-AS">
+    <meta name="geo.placename" content="Guwahati, Assam, India">
+    <link rel="icon" type="image/jpeg" href="images/logo1.jpeg">
+    <link rel="apple-touch-icon" href="images/logo1.jpeg">
+    <link rel="canonical" href="https://devdharaagro.com/">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DevDharaAgro">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://devdharaagro.com/">
+    <meta property="og:title" content="DevDharaAgro | Sustainable Farming, Northeast Indian Spices &amp; Machinery">
+    <meta property="og:description"
+        content="Farm-direct organic Indian spices (Lakadong turmeric, King chilli, ginger, black rice, cardamom), certified seeds, AI Crop Doctor consultation, and agricultural machinery support from Guwahati, Assam.">
+    <meta property="og:image" content="https://devdharaagro.com/images/hero-indian-farm.jpg">
+    <meta property="og:image:alt" content="DevDharaAgro Sustainable Organic Indian Farm in Assam">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DevDharaAgro | Organic Indian Spices, Farming Advisory &amp; Machinery">
+    <meta name="twitter:description"
+        content="Explore Northeast India's finest Lakadong turmeric, Bhut Jolokia, ginger, black rice, certified seeds, soil testing, and farm machinery support.">
+    <meta name="twitter:image" content="https://devdharaagro.com/images/hero-indian-farm.jpg">
+
+    <!-- Schema.org JSON-LD Structured Data (Organization, LocalBusiness & WebSite) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://devdharaagro.com/#organization",
+                "name": "DevDharaAgro Private Limited",
+                "alternateName": "DevDhara Agro",
+                "url": "https://devdharaagro.com/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://devdharaagro.com/images/logo1.jpeg"
+                },
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+91-8011044844",
+                    "contactType": "customer service",
+                    "email": "support@devdharaagro.com",
+                    "areaServed": "IN",
+                    "availableLanguage": ["English", "Hindi", "Assamese"]
+                }
+            },
+            {
+                "@type": "LocalBusiness",
+                "@id": "https://devdharaagro.com/#localbusiness",
+                "name": "DevDharaAgro Agricultural Hub",
+                "image": "https://devdharaagro.com/images/hero-indian-farm.jpg",
+                "url": "https://devdharaagro.com/",
+                "telephone": "+91-8011044844",
+                "email": "support@devdharaagro.com",
+                "priceRange": "₹₹",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Office House No.08 Patkai Path, Rukminigaon",
+                    "addressLocality": "Guwahati",
+                    "addressRegion": "Assam",
+                    "addressCountry": "IN"
+                },
+                "openingHoursSpecification": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                        "opens": "08:00",
+                        "closes": "19:00"
+                    }
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://devdharaagro.com/#website",
+                "url": "https://devdharaagro.com/",
+                "name": "DevDharaAgro",
+                "publisher": { "@id": "https://devdharaagro.com/#organization" },
+                "inLanguage": "en-IN"
+            }
+        ]
+    }
+    </script>
 
     <!-- Preconnect & Google Fonts (Non-blocking, fast CDN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +115,8 @@
         rel="stylesheet">
 
     <!-- Premium Stylesheet with fallback for Hostinger & root deployment -->
-    <link rel="stylesheet" href="css/style.css"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='frontend/css/style.css';}else if(this.dataset.retry==1){this.dataset.retry=2;this.href='./css/style.css';}">
+    <link rel="stylesheet" href="frontend/css/style.css?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='css/style.css?v=20261204';}">
 
 
 </head>
@@ -41,11 +125,9 @@
 
     <!-- ============================================================
          Site Header (Utility Bar + Navbar + Mobile Drawer)
-         Edit ONCE in: frontend/js/components.js â†’ DEVDHARA_SITE_CONFIG
+         Edit ONCE in: frontend/js/components.js -> DEVDHARA_SITE_CONFIG
     ============================================================ -->
     <div id="site-header"></div>
-
-    <!-- OLD HEADER REMOVED â€” components.js renders into #site-header above -->
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -64,8 +146,8 @@
             </div>
         </div>
         <div class="hero-image-container">
-            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=600"
-                alt="Green sustainable farm field at sunrise" class="hero-img">
+            <img src="images/hero-indian-farm.jpg"
+                alt="Green sustainable Indian farm field at sunrise" class="hero-img">
             <div class="hero-badge">
                 <span class="hero-badge-icon"
                     style="display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent-color); color: var(--primary-color); border-radius: 50%; padding: 8px;"><svg
@@ -98,9 +180,12 @@
 
                     <div class="filter-tabs" id="product-filter-tabs">
                         <button class="filter-tab active" data-category="all">All Products</button>
+                        <button class="filter-tab" data-category="Spices">Spices</button>
+                        <button class="filter-tab" data-category="Grains">Rice &amp; Grains</button>
                         <button class="filter-tab" data-category="Seeds">Seeds</button>
+                        <button class="filter-tab" data-category="Natural Produce">Bamboo &amp; Natural</button>
                         <button class="filter-tab" data-category="Fertilizers">Fertilizers</button>
-                        <button class="filter-tab" data-category="Equipment">Irrigation / Equipment</button>
+                        <button class="filter-tab" data-category="Equipment">Equipment</button>
                         <button class="filter-tab" data-category="Pesticides">Pest Protection</button>
                     </div>
                 </div>
@@ -203,7 +288,7 @@
                             <div class="promo-product-box">
                                 <div class="promo-info">
                                     <h5 id="promo-product-name">Organic Neem Pesticide</h5>
-                                    <p id="promo-product-price">â‚¹650.00</p>
+                                    <p id="promo-product-price">₹650.00</p>
                                 </div>
                                 <button type="button" class="btn-buy-promo" id="btn-add-promo-product">Add to
                                     Inquiry</button>
@@ -298,7 +383,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Best Seller</span>
-                        <img src="https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-drone-sprayer.jpg"
                             alt="Drone Sprayer" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -306,8 +391,8 @@
                         <p class="machinery-desc">Autonomous drone with a 16L payload tank. Ideal for liquid pesticide
                             and foliar fertilizer aerial spraying.</p>
                         <div class="machinery-prices">
-                            <div>Rent: <span>â‚¹2,500/day</span></div>
-                            <div>Buy: <span>â‚¹1,80,000</span></div>
+                            <div>Rent: <span>₹2,500/day</span></div>
+                            <div>Buy: <span>₹1,80,000</span></div>
                         </div>
                         <div class="machinery-actions">
                             <button type="button" class="btn-rent-machinery btn-buy" data-id="m1-rent"
@@ -323,7 +408,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Heavy Duty</span>
-                        <img src="https://images.unsplash.com/photo-1594142393814-e58b3c7d66bf?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-compact-tractor.jpg"
                             alt="Compact Tractor" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -331,8 +416,8 @@
                         <p class="machinery-desc">Perfect power-to-weight ratio tractor. Efficient fuel consumption with
                             high traction in wetland mud.</p>
                         <div class="machinery-prices">
-                            <div>Rent: <span>â‚¹4,000/day</span></div>
-                            <div>Buy: <span>â‚¹4,50,000</span></div>
+                            <div>Rent: <span>₹4,000/day</span></div>
+                            <div>Buy: <span>₹4,50,000</span></div>
                         </div>
                         <div class="machinery-actions">
                             <button type="button" class="btn-rent-machinery btn-buy" data-id="m2-rent"
@@ -348,7 +433,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">High Tech</span>
-                        <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-paddy-harvester.jpg"
                             alt="Rice Harvester" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -356,8 +441,8 @@
                         <p class="machinery-desc">High speed harvesting, threshing, and cleaning machine. Minimizes crop
                             loss and wheat grain damage.</p>
                         <div class="machinery-prices">
-                            <div>Rent: <span>â‚¹6,000/day</span></div>
-                            <div>Buy: <span>â‚¹7,20,000</span></div>
+                            <div>Rent: <span>₹6,000/day</span></div>
+                            <div>Buy: <span>₹7,20,000</span></div>
                         </div>
                         <div class="machinery-actions">
                             <button type="button" class="btn-rent-machinery btn-buy" data-id="m3-rent"
@@ -373,7 +458,7 @@
                 <div class="machinery-card">
                     <div class="machinery-img-wrapper">
                         <span class="machinery-card-badge">Efficient</span>
-                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=400"
+                        <img src="images/mach-rotary-tiller.jpg"
                             alt="Rotary Tiller" class="machinery-img">
                     </div>
                     <div class="machinery-info">
@@ -381,8 +466,8 @@
                         <p class="machinery-desc">Durable steel tines for crushing hard soil and mixing organic manure
                             with deep soil layers.</p>
                         <div class="machinery-prices">
-                            <div>Rent: <span>â‚¹1,500/day</span></div>
-                            <div>Buy: <span>â‚¹65,000</span></div>
+                            <div>Rent: <span>₹1,500/day</span></div>
+                            <div>Buy: <span>₹65,000</span></div>
                         </div>
                         <div class="machinery-actions">
                             <button type="button" class="btn-rent-machinery btn-buy" data-id="m4-rent"
@@ -523,7 +608,7 @@
                             </svg></div>
                         <div class="contact-text">
                             <h4>Call Us</h4>
-                            <p>+91 8011044844</p>
+                            <p><a href="tel:+918011044844" style="color: inherit; text-decoration: none;">+91 80110 44844</a></p>
                         </div>
                     </div>
                 </div>
@@ -544,7 +629,7 @@
 
                     <div class="form-group">
                         <label for="phone">Phone Number (Optional)</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                        <input type="tel" id="phone" name="phone" placeholder="+91 80110 44844">
                     </div>
 
                     <div class="form-group">
@@ -625,14 +710,14 @@
                     </div>
                     <div class="form-group">
                         <label for="cart-phone">Phone Number *</label>
-                        <input type="tel" id="cart-phone" placeholder="+91 98765 43210" required>
+                        <input type="tel" id="cart-phone" placeholder="+91 80110 44844" required>
                     </div>
                     <div class="form-group">
                         <label for="cart-message">Special Notes / Soil Type (Optional)</label>
                         <textarea id="cart-message" rows="2"
                             placeholder="e.g. acidic soil, request rush shipping..."></textarea>
                     </div>
-                    <button type="submit" class="btn-submit" style="margin-top: 10px;">Submit Inquiry List</button>
+                    <button type="submit" class="btn-submit" id="btn-submit-cart-inquiry" style="margin-top: 10px;">Submit Inquiry List</button>
                 </form>
             </div>
         </div>
@@ -660,7 +745,7 @@
                 </div>
                 <div class="auth-form-group">
                     <label for="cust-login-password">Password *</label>
-                    <input type="password" id="cust-login-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    <input type="password" id="cust-login-password" placeholder="••••••••"
                         autocomplete="new-password" required>
                 </div>
                 <div id="login-error-alert" class="auth-alert-msg hidden"></div>
@@ -690,7 +775,7 @@
                     </div>
                     <div class="auth-form-group">
                         <label for="reg-phone">Phone Number</label>
-                        <input type="tel" id="reg-phone" placeholder="+91 98765 43210" autocomplete="off">
+                        <input type="tel" id="reg-phone" placeholder="+91 80110 44844" autocomplete="off">
                     </div>
                 </div>
 
@@ -852,11 +937,11 @@
 
     <!-- Frontend Interactive Scripts with fallback -->
     <!-- Centralized Components (Navbar + Footer) — EDIT in js/components.js -->
-    <script src="js/components.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/components.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/components.js';}"></script>
+    <script src="frontend/js/components.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/components.js?v=20261204';}"></script>
     <!-- Frontend Interactive Scripts -->
-    <script src="js/app.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/app.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/app.js';}"></script>
+    <script src="frontend/js/app.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/app.js?v=20261204';}"></script>
 </body>
 
 </html>

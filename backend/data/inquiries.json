@@ -1,16 +1,22 @@
 [
     {
+        "id": 1,
         "name": "Automation Test User",
         "email": "auto@test.com",
         "phone": "1234567890",
         "message": "Looking to buy premium wheat seeds.",
-        "timestamp": "2026-08-10 16:09:29"
+        "status": "new",
+        "admin_notes": "",
+        "created_at": "2026-08-10 16:09:29"
     },
     {
+        "id": 2,
         "name": "Suraj Parsi",
         "email": "1995surajparsi@gmail.com",
         "phone": "+919954722335",
         "message": "How are you",
-        "timestamp": "2026-08-12 15:11:07"
+        "status": "new",
+        "admin_notes": "",
+        "created_at": "2026-08-12 15:11:07"
     }
 ]

@@ -18,17 +18,13 @@ try {
     $stmt = $db->query("SELECT * FROM machinery WHERE status = 'active' ORDER BY id ASC");
     $machines = $stmt->fetchAll();
 
-    if ($machines && count($machines) > 0) {
-        echo json_encode([
-            "status" => "success",
-            "source" => "database",
-            "count" => count($machines),
-            "data" => $machines
-        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-        exit();
-    } else {
-        throw new Exception("No active machinery in database.");
-    }
+    echo json_encode([
+        "status" => "success",
+        "source" => "database",
+        "count" => count($machines),
+        "data" => $machines
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    exit();
 } catch (Exception $e) {
     if (file_exists($jsonFile)) {
         $data = json_decode(file_get_contents($jsonFile), true) ?: [];
@@ -44,6 +40,7 @@ try {
         exit();
     }
 
+    http_response_code(500);
     echo json_encode([
         "status" => "error",
         "message" => "Machinery fleet not available.",

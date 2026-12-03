@@ -3,24 +3,22 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Base Route Handling for clean URLs & file manager shielding -->
+    <!-- Base Route Handling for clean URLs & any deployment folder -->
     <script>
         (function () {
             var p = window.location.pathname;
-            var b = '/';
-            if (p.indexOf('/devdharaagro/frontend') !== -1) {
-                b = '/devdharaagro/frontend/';
-            } else if (p.indexOf('/devdharaagro') !== -1) {
-                b = '/devdharaagro/';
-            } else if (p.indexOf('/frontend') !== -1) {
-                b = '/frontend/';
-            }
+            var b = p.replace(/\/frontend(\/.*)?$/i, '/')
+                     .replace(/\/(index|products|consultation|machinery|account)(\.html)?\/?$/i, '/');
+            if (!b.endsWith('/')) b += '/';
             document.write('<base href="' + b + '">');
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="DevDharaAgro Customer Account Portal - Manage your farm profile, addresses, and crop inquiry tracking.">
-    <title>DevDharaAgro | My Customer Account & Profile Dashboard</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0f291e">
+    <link rel="icon" type="image/jpeg" href="images/logo1.jpeg">
+    <title>DevDharaAgro | My Customer Account &amp; Profile Dashboard</title>
 
     <!-- Preconnect & Google Fonts (Non-blocking, fast CDN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Premium Stylesheet with fallback for Hostinger & root deployment -->
-    <link rel="stylesheet" href="css/style.css" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='frontend/css/style.css';}else if(this.dataset.retry==1){this.dataset.retry=2;this.href='./css/style.css';}">
+    <link rel="stylesheet" href="frontend/css/style.css?v=20261204" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='css/style.css?v=20261204';}">
 </head>
 
 <body data-page="account">
@@ -94,7 +92,7 @@
                     </div>
                     <div class="form-group">
                         <label for="cart-phone">Phone Number *</label>
-                        <input type="tel" id="cart-phone" required placeholder="+91 98765 43210">
+                        <input type="tel" id="cart-phone" required placeholder="+91 80110 44844">
                     </div>
                 </div>
                 <div class="form-group">
@@ -144,7 +142,7 @@
                 </div>
                 <div class="auth-form-group">
                     <label for="cust-login-password">Password *</label>
-                    <input type="password" id="cust-login-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" autocomplete="new-password" required>
+                    <input type="password" id="cust-login-password" placeholder="••••••••" autocomplete="new-password" required>
                 </div>
                 <div id="login-error-alert" class="auth-alert-msg hidden"></div>
                 <button type="submit" class="btn-auth-submit" id="btn-login-submit">Sign In</button>
@@ -172,7 +170,7 @@
                     </div>
                     <div class="auth-form-group">
                         <label for="reg-phone">Phone Number</label>
-                        <input type="tel" id="reg-phone" placeholder="+91 98765 43210" autocomplete="off">
+                        <input type="tel" id="reg-phone" placeholder="+91 80110 44844" autocomplete="off">
                     </div>
                 </div>
 
@@ -226,9 +224,9 @@
 
     <!-- Frontend Interactive Scripts with fallback -->
     <!-- Centralized Components (Navbar + Footer) — EDIT in js/components.js -->
-    <script src="js/components.js" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/components.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/components.js';}"></script>
+    <script src="frontend/js/components.js?v=20261204" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/components.js?v=20261204';}"></script>
     <!-- Frontend Interactive Scripts -->
-    <script src="js/app.js" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/app.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/app.js';}"></script>
+    <script src="frontend/js/app.js?v=20261204" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/app.js?v=20261204';}"></script>
 </body>
 
 </html>

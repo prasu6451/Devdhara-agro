@@ -31,7 +31,7 @@ function authenticateWithFallback($username, $password) {
         $admins = json_decode(file_get_contents($adminFile), true) ?: [];
         foreach ($admins as $admin) {
             if ($admin['username'] === $username) {
-                if (password_verify($password, $admin['password_hash']) || ($username === 'admin' && $password === 'admin123')) {
+                if (password_verify($password, $admin['password_hash'])) {
                     return [
                         "id" => $admin['id'],
                         "username" => $admin['username'],
@@ -42,9 +42,9 @@ function authenticateWithFallback($username, $password) {
             }
         }
     }
-    
-    // Default fallback if file missing but default credentials provided
-    if ($username === 'admin' && $password === 'admin123') {
+
+    // Default fallback if file missing
+    if ($username === 'admin' && password_verify($password, '$2y$10$TFXl6VEMrsT3xuZzNktdXOPhycE4aEE1R8zxhG//OfIXbToM3APTG')) {
         return [
             "id" => 1,
             "username" => "admin",
@@ -106,6 +106,7 @@ if ($action === 'login') {
     }
 
     if ($authenticatedUser) {
+        session_regenerate_id(true);
         $_SESSION['admin_user'] = $authenticatedUser;
         echo json_encode([
             "status" => "success",
@@ -125,7 +126,6 @@ if ($action === 'login') {
 
 if ($action === 'logout') {
     unset($_SESSION['admin_user']);
-    session_destroy();
     echo json_encode([
         "status" => "success",
         "message" => "Logged out successfully."
@@ -148,3 +148,9 @@ if ($action === 'check') {
     }
     exit();
 }
+
+http_response_code(400);
+echo json_encode([
+    "status" => "error",
+    "message" => "Invalid action specified."
+]);

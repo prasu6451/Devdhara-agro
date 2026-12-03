@@ -5,7 +5,7 @@
         "description": "High-yielding, certified organic wheat seeds processed using native farming methods. Ideal for organic farming.",
         "category": "Seeds",
         "price": 450,
-        "image_url": "https:\/\/images.unsplash.com\/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=400",
+        "image_url": "images/prod-wheat-seeds.jpg",
         "status": "active",
         "created_at": "2026-08-12 13:06:18"
     },
@@ -15,18 +15,228 @@
         "description": "Premium multi-nutrient enriched organic compost. Boosts soil health and enhances crop growth naturally.",
         "category": "Fertilizers",
         "price": 280,
-        "image_url": "https:\/\/images.unsplash.com\/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&q=80&w=400",
+        "image_url": "images/prod-compost.jpg",
+        "status": "active",
+        "created_at": "2026-08-12 13:06:18"
+    },
+    {
+        "id": 3,
+        "name": "Drip Irrigation Kit",
+        "description": "Complete modern drip irrigation set with pressure regulators, drippers, and micro tubes for water conservation.",
+        "category": "Equipment",
+        "price": 3500,
+        "image_url": "images/prod-drip-irrigation.jpg",
+        "status": "active",
+        "created_at": "2026-08-12 13:06:18"
+    },
+    {
+        "id": 4,
+        "name": "Organic Neem Pesticide",
+        "description": "100% cold-pressed neem oil concentrate. Eco-friendly solution to protect crops from bugs and insects.",
+        "category": "Pesticides",
+        "price": 650,
+        "image_url": "images/prod-neem-pesticide.jpg",
         "status": "active",
         "created_at": "2026-08-12 13:06:18"
     },
     {
         "id": 5,
         "name": "Premium Green Millet",
-        "description": "Grade-A Bajra\/Millet grains sourced from local organic fields. Highly nutritious.",
+        "description": "Grade-A Bajra/Millet grains sourced from local organic fields. Highly nutritious.",
         "category": "Grains",
-        "price": null,
-        "image_url": "https:\/\/images.unsplash.com\/photo-1586201375761-83865001e31c?auto=format&fit=crop&q=80&w=400",
+        "price": 120,
+        "image_url": "images/prod-green-millet.jpg",
         "status": "active",
         "created_at": "2026-08-12 13:06:18"
+    },
+    {
+        "id": 6,
+        "name": "Soil pH & Moisture Meter",
+        "description": "3-in-1 digital tester for soil pH, moisture levels, and sunlight exposure. Easy to use.",
+        "category": "Equipment",
+        "price": 850,
+        "image_url": "images/prod-soil-meter.jpg",
+        "status": "active",
+        "created_at": "2026-08-12 13:06:18"
+    },
+    {
+        "id": 7,
+        "name": "Fresh Ginger",
+        "description": "Farm-fresh, aromatic Indian ginger rhizomes harvested directly from Northeast India. Rich in natural oil and pungent flavor.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-fresh-ginger.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 8,
+        "name": "Fresh Turmeric (Local & Lakadong)",
+        "description": "Freshly harvested raw turmeric rhizomes available in Local and GI-tagged high-curcumin Lakadong varieties.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-fresh-turmeric.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 9,
+        "name": "Dried Ginger",
+        "description": "Sun-dried whole Indian ginger (Sonth) with strong aroma and long shelf life, ideal for spices, Ayurveda, and wholesale supply.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-dried-ginger.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 10,
+        "name": "Dried Turmeric (Finger, Powder & Chips) - Local & Lakadong",
+        "description": "Premium dried turmeric available as whole fingers, finely milled powder, and dehydrated chips in both Local and high-curcumin Lakadong grades.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-dried-turmeric.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 11,
+        "name": "Large Cardamom",
+        "description": "Authentic Himalayan & Northeast Indian black cardamom (Badi Elaichi) pods with deep smoky aroma and bold essential oil content.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-large-cardamom.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 12,
+        "name": "Dry Chillies",
+        "description": "Sun-cured fiery red Indian dry chillies known for rich natural color, crisp texture, and authentic spice heat.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-dry-chillies.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 13,
+        "name": "Black Pepper",
+        "description": "Bold, sun-dried Indian black peppercorns (Kali Mirch) with high piperine content and sharp, earthy aroma.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-black-pepper.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 14,
+        "name": "Mustard Seeds",
+        "description": "Cleaned, oil-rich Indian mustard seeds (Sarson / Rai) sourced from local farms for cold-pressed oil extraction and culinary use.",
+        "category": "Seeds",
+        "price": null,
+        "image_url": "images/prod-mustard-seeds.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 15,
+        "name": "Star Anise",
+        "description": "Whole eight-pointed aromatic Indian star anise (Chakri Phool) prized for masala blends, teas, and essential oils.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-star-anise.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 16,
+        "name": "Cinnamon (Unpolished, Polished, Double Polished & Powder)",
+        "description": "Aromatic Indian cinnamon bark (Dalchini) offered in unpolished, polished, double-polished quills, and finely ground powder.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-cinnamon.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 17,
+        "name": "Sesame",
+        "description": "High-purity Indian sesame seeds (Til) with rich nutty flavor and high natural oil yield for food and oil mills.",
+        "category": "Seeds",
+        "price": null,
+        "image_url": "images/prod-sesame.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 18,
+        "name": "Rice",
+        "description": "Premium farm-sourced Indian rice varieties including aromatic Joha and traditional Assam rice, cleanly milled and graded.",
+        "category": "Grains",
+        "price": null,
+        "image_url": "images/prod-rice.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 19,
+        "name": "Black Rice",
+        "description": "Nutrient-dense Northeast Indian Black Rice (Chak-Hao) rich in antioxidants, anthocyanins, and natural nutty fragrance.",
+        "category": "Grains",
+        "price": null,
+        "image_url": "images/prod-black-rice.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 20,
+        "name": "Broom Grass",
+        "description": "Natural hill-grown Northeast Indian broom grass (Phool Jhadu / Thysanolaena maxima) dried and bundled for commercial supply.",
+        "category": "Natural Produce",
+        "price": null,
+        "image_url": "images/prod-broom-grass.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 21,
+        "name": "Bamboo",
+        "description": "Sustainably harvested Assam bamboo culms ideal for eco-construction, furniture, handicrafts, and agricultural fencing.",
+        "category": "Natural Produce",
+        "price": null,
+        "image_url": "images/prod-bamboo.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 22,
+        "name": "King Chilli (Fresh, Powder & Dry)",
+        "description": "Authentic GI-tagged Northeast Indian Bhut Jolokia (King Chilli) available fresh, smoke-dried, and finely ground powder.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-king-chilli.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 23,
+        "name": "Long Pepper",
+        "description": "Traditional Indian long pepper (Pipli / Piper longum) spikes prized in Ayurvedic formulations and authentic spice blends.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-long-pepper.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
+    },
+    {
+        "id": 24,
+        "name": "Bay Leaf",
+        "description": "Hand-picked aromatic Indian bay leaves (Tejpatta / Cinnamomum tamala) sun-dried to lock in natural essential oils.",
+        "category": "Spices",
+        "price": null,
+        "image_url": "images/prod-bay-leaf.jpg",
+        "status": "active",
+        "created_at": "2026-12-04 00:40:00"
     }
 ]

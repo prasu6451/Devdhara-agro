@@ -3,25 +3,75 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Base Route Handling for clean URLs & file manager shielding -->
+    <!-- Base Route Handling for clean URLs & any deployment folder -->
     <script>
         (function () {
             var p = window.location.pathname;
-            var b = '/';
-            if (p.indexOf('/devdharaagro/frontend') !== -1) {
-                b = '/devdharaagro/frontend/';
-            } else if (p.indexOf('/devdharaagro') !== -1) {
-                b = '/devdharaagro/';
-            } else if (p.indexOf('/frontend') !== -1) {
-                b = '/frontend/';
-            }
+            var b = p.replace(/\/frontend(\/.*)?$/i, '/')
+                     .replace(/\/(index|products|consultation|machinery|account)(\.html)?\/?$/i, '/');
+            if (!b.endsWith('/')) b += '/';
             document.write('<base href="' + b + '">');
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farming Consultation, Soil Health Testing &amp; AI Crop Doctor | DevDharaAgro</title>
     <meta name="description"
-        content="DevDharaAgro Farming Consultation - AI Crop Doctor disease diagnostics, soil fertility testing lab reports, and expert agronomy advisory.">
-    <title>Farming Consultation & AI Crop Doctor | DevDharaAgro</title>
+        content="Get instant crop disease diagnostics with DevDharaAgro's AI Crop Doctor, 24-hour laboratory soil health &amp; N-P-K testing, and expert agronomy consultation in Guwahati, Assam and across India.">
+    <meta name="keywords"
+        content="AI crop doctor India, soil health testing Assam, soil NPK test Guwahati, agronomy consultation, organic transition roadmap, plant disease diagnosis, farming advisory DevDharaAgro">
+    <meta name="author" content="DevDharaAgro Private Limited">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0f291e">
+    <meta name="geo.region" content="IN-AS">
+    <meta name="geo.placename" content="Guwahati, Assam, India">
+    <link rel="icon" type="image/jpeg" href="images/logo1.jpeg">
+    <link rel="apple-touch-icon" href="images/logo1.jpeg">
+    <link rel="canonical" href="https://devdharaagro.com/consultation">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DevDharaAgro">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://devdharaagro.com/consultation">
+    <meta property="og:title" content="Farming Consultation &amp; AI Crop Doctor | DevDharaAgro">
+    <meta property="og:description"
+        content="Run instant crop disease diagnostics, book laboratory soil testing, and schedule 1-on-1 agronomy sessions with DevDharaAgro.">
+    <meta property="og:image" content="https://devdharaagro.com/images/hero-indian-farm.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Farming Consultation &amp; AI Crop Doctor | DevDharaAgro">
+    <meta name="twitter:description"
+        content="Instant AI crop disease diagnosis, 24-hour soil lab profiling, and expert agronomy advisory.">
+    <meta name="twitter:image" content="https://devdharaagro.com/images/hero-indian-farm.jpg">
+
+    <!-- Schema.org JSON-LD (Service & BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": "DevDharaAgro Farming Consultation & Soil Health Testing",
+                "serviceType": "Agricultural Advisory & Soil Testing",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "DevDharaAgro Private Limited",
+                    "url": "https://devdharaagro.com/"
+                },
+                "areaServed": "IN",
+                "url": "https://devdharaagro.com/consultation"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://devdharaagro.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Farming Consultation", "item": "https://devdharaagro.com/consultation" }
+                ]
+            }
+        ]
+    }
+    </script>
 
     <!-- Preconnect & Google Fonts (Non-blocking, fast CDN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +81,8 @@
         rel="stylesheet">
 
     <!-- Premium Stylesheet with fallback for Hostinger & root deployment -->
-    <link rel="stylesheet" href="css/style.css"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='frontend/css/style.css';}else if(this.dataset.retry==1){this.dataset.retry=2;this.href='./css/style.css';}">
+    <link rel="stylesheet" href="frontend/css/style.css?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='css/style.css?v=20261204';}">
 </head>
 
 <body data-page="consultation">
@@ -203,7 +253,7 @@
                             <div class="promo-product-box">
                                 <div class="promo-info">
                                     <h5 id="promo-product-name">Organic Neem Pesticide</h5>
-                                    <p id="promo-product-price">650.00</p>
+                                    <p id="promo-product-price">₹650.00</p>
                                 </div>
                                 <button type="button" class="btn-buy-promo" id="btn-add-promo-product">Add to
                                     Inquiry</button>
@@ -324,53 +374,6 @@
                 </div>
             </div>
 
-            <!-- Meet Our Agronomists -->
-            <div style="margin-top: 80px; margin-bottom: 40px;">
-                <div style="text-align: center; max-width: 650px; margin: 0 auto 36px;">
-                    <span class="section-tag">Scientific Faculty</span>
-                    <h3 style="font-size: 1.8rem; color: #0f291e; margin-top: 6px;">Meet Our Senior Agronomy Scientists
-                    </h3>
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-                    <div
-                        style="background: #ffffff; border-radius: 14px; padding: 24px; border: 1px solid rgba(197, 168, 128, 0.2); text-align: center;">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200"
-                            alt="Dr. Priya Verma"
-                            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 2px solid #c5a880;">
-                        <h4 style="font-size: 1.15rem; color: #0f291e; margin-bottom: 4px;">Dr. Priya Verma</h4>
-                        <div style="font-size: 0.82rem; color: #c5a880; font-weight: 700; margin-bottom: 8px;">PhD in
-                            Plant Pathology, ICAR Fellow</div>
-                        <p style="font-size: 0.85rem; color: #5e6b60; line-height: 1.5;">Specializes in fungal blights,
-                            viral rusts, and botanical neem-based biocides for field crops.</p>
-                    </div>
-
-                    <div
-                        style="background: #ffffff; border-radius: 14px; padding: 24px; border: 1px solid rgba(197, 168, 128, 0.2); text-align: center;">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
-                            alt="Dr. R. K. Sharma"
-                            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 2px solid #c5a880;">
-                        <h4 style="font-size: 1.15rem; color: #0f291e; margin-bottom: 4px;">Dr. R. K. Sharma</h4>
-                        <div style="font-size: 0.82rem; color: #c5a880; font-weight: 700; margin-bottom: 8px;">Soil
-                            Health & Bio-Chemistry Specialist</div>
-                        <p style="font-size: 0.85rem; color: #5e6b60; line-height: 1.5;">22+ years diagnosing soil
-                            organic carbon depletion, salinity correction, and microbial bio-fertilization.</p>
-                    </div>
-
-                    <div
-                        style="background: #ffffff; border-radius: 14px; padding: 24px; border: 1px solid rgba(197, 168, 128, 0.2); text-align: center;">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200"
-                            alt="Er. Vikram Patel"
-                            style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 14px; border: 2px solid #c5a880;">
-                        <h4 style="font-size: 1.15rem; color: #0f291e; margin-bottom: 4px;">Er. Vikram Patel</h4>
-                        <div style="font-size: 0.82rem; color: #c5a880; font-weight: 700; margin-bottom: 8px;">M.Tech
-                            Agricultural Engineering</div>
-                        <p style="font-size: 0.85rem; color: #5e6b60; line-height: 1.5;">Specializes in precision
-                            micro-drip irrigation design, land contour leveling, and drone spraying automation.</p>
-                    </div>
-                </div>
-            </div>
-
             <!-- Direct Farmer Help Banner -->
             <div
                 style="margin-top: 30px; margin-bottom: 60px; padding: 32px; background: linear-gradient(135deg, #071911 0%, #15392b 100%); border-radius: 16px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
@@ -381,7 +384,7 @@
                         active agronomists on duty from 8:00 AM to 7:00 PM.</p>
                 </div>
                 <div>
-                    <a href="tel:+919876543210" class="btn-primary"
+                    <a href="tel:+918011044844" class="btn-primary"
                         style="background: #dfb77e; color: #0f291e; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
                         Call Helpline (+91 80110 44844)
                     </a>
@@ -426,7 +429,7 @@
                     </div>
                     <div class="form-group">
                         <label for="cart-phone">Phone Number *</label>
-                        <input type="tel" id="cart-phone" required placeholder="+91 98765 43210">
+                        <input type="tel" id="cart-phone" required placeholder="+91 80110 44844">
                     </div>
                 </div>
                 <div class="form-group">
@@ -465,7 +468,7 @@
                 </div>
                 <div class="auth-form-group">
                     <label for="cust-login-password">Password</label>
-                    <input type="password" id="cust-login-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    <input type="password" id="cust-login-password" placeholder="••••••••"
                         autocomplete="new-password" required>
                 </div>
                 <div id="login-error-alert" class="auth-alert-msg hidden"></div>
@@ -497,7 +500,7 @@
                     </div>
                     <div class="auth-form-group">
                         <label for="reg-phone">Phone Number *</label>
-                        <input type="tel" id="reg-phone" placeholder="9876543210" autocomplete="off" required>
+                        <input type="tel" id="reg-phone" placeholder="8011044844" autocomplete="off" required>
                     </div>
                 </div>
                 <div class="auth-form-group">
@@ -545,11 +548,11 @@
 
     <!-- Frontend Interactive Script with fallback -->
     <!-- Centralized Components (Navbar + Footer) — EDIT in js/components.js -->
-    <script src="js/components.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/components.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/components.js';}"></script>
+    <script src="frontend/js/components.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/components.js?v=20261204';}"></script>
     <!-- Frontend Interactive Scripts -->
-    <script src="js/app.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/app.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/app.js';}"></script>
+    <script src="frontend/js/app.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/app.js?v=20261204';}"></script>
 </body>
 
 </html>

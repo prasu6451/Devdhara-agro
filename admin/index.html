@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../frontend/images/logo1.jpeg">
     <title>DevDharaAgro Admin Management Portal</title>
 
     <!-- Google Fonts & FontAwesome -->
@@ -11,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom Admin Stylesheet with fallback -->
-    <link rel="stylesheet" href="css/admin.css" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='admin/css/admin.css';}">
+    <link rel="stylesheet" href="css/admin.css?v=20261204" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='admin/css/admin.css?v=20261204';}">
 </head>
 
 <body>
@@ -22,7 +24,7 @@
     <div id="loginScreen" class="login-screen">
         <div class="login-card">
             <div class="login-header">
-                <img src="../images/logo1.jpeg" alt="DevDhara Agro" class="admin-brand-logo admin-login-logo">
+                <img src="../frontend/images/logo1.jpeg" alt="DevDhara Agro" class="admin-brand-logo admin-login-logo" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='../images/logo1.jpeg';}">
                 <h2>DevDharaAgro Admin</h2>
                 <p>Sign in to access your administrative dashboard</p>
             </div>
@@ -63,12 +65,18 @@
          MAIN ADMIN APPLICATION INTERFACE
     ========================================================= -->
     <div id="appContainer" class="app-container hidden">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="adminSidebarOverlay" class="sidebar-overlay" onclick="toggleAdminSidebar(false)"></div>
+
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside id="adminSidebar" class="sidebar">
             <div class="sidebar-header sidebar-header-logo">
-
+                <div class="sidebar-brand-row">
+                    <img src="../frontend/images/logo1.jpeg" alt="DevDhara Agro" class="admin-brand-logo" style="height: 36px; border-radius: 6px;" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='../images/logo1.jpeg';}">
+                    <button type="button" class="sidebar-close-btn" aria-label="Close navigation menu" onclick="toggleAdminSidebar(false)">&times;</button>
+                </div>
                 <div>
-
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #fff;">DevDharaAgro</div>
                     <div class="sidebar-sub">Admin Control Center</div>
                 </div>
             </div>
@@ -105,12 +113,27 @@
                     <span id="unreadInquiriesBadge" class="nav-badge">0</span>
                 </a>
 
+                <a class="nav-item" data-tab="clients" onclick="switchTab('clients')">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Registered Clients</span>
+                    </div>
+                    <span id="totalClientsBadge" class="nav-badge" style="background-color: #2563eb;">0</span>
+                </a>
+
                 <div class="nav-label" style="margin-top: 20px;">System & Tools</div>
 
                 <a class="nav-item" data-tab="database" onclick="switchTab('database')">
                     <div class="nav-item-content">
                         <i class="fa-solid fa-database"></i>
                         <span>Database & Sync</span>
+                    </div>
+                </a>
+
+                <a class="nav-item" href="../" target="_blank" rel="noopener noreferrer">
+                    <div class="nav-item-content">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span>View Live Website</span>
                     </div>
                 </a>
             </nav>
@@ -136,6 +159,9 @@
             <!-- Topbar Header -->
             <header class="topbar">
                 <div class="topbar-page-title">
+                    <button type="button" id="adminMenuToggle" class="topbar-menu-btn" aria-label="Toggle navigation menu" onclick="toggleAdminSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
                     <h1 id="pageTitle">Dashboard Overview</h1>
                 </div>
 
@@ -143,11 +169,6 @@
                     <div id="dbStatusBadge" class="db-status-pill online">
                         <div class="status-dot online" id="statusDot"></div>
                         <span id="dbStatusText">MySQL Online</span>
-                    </div>
-
-                    <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
-                        <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
-                        <span id="liveClock">--:--:--</span>
                     </div>
                 </div>
             </header>
@@ -175,6 +196,16 @@
                             <div class="stat-info">
                                 <h3>Machinery Fleet</h3>
                                 <div class="stat-number" id="statTotalMachinery">0</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" style="cursor: pointer;" onclick="switchTab('clients')">
+                            <div class="stat-icon-box blue">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Registered Clients</h3>
+                                <div class="stat-number" id="statTotalClients">0</div>
                             </div>
                         </div>
 
@@ -229,6 +260,10 @@
                             <button class="btn-secondary btn-sm" style="padding: 10px 20px; font-size: 0.95rem;"
                                 onclick="switchTab('inquiries')">
                                 <i class="fa-solid fa-envelope"></i> Review Customer Inquiries
+                            </button>
+                            <button class="btn-secondary btn-sm" style="padding: 10px 20px; font-size: 0.95rem;"
+                                onclick="switchTab('clients')">
+                                <i class="fa-solid fa-users"></i> View Registered Clients
                             </button>
                             <button class="btn-secondary btn-sm" style="padding: 10px 20px; font-size: 0.95rem;"
                                 onclick="triggerDatabaseSetup()">
@@ -387,7 +422,51 @@
                     </div>
                 </div>
 
-                <!-- TAB 4: DATABASE & SYSTEM -->
+                <!-- TAB 4: REGISTERED CLIENTS -->
+                <div id="tab-clients" class="tab-content hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Registered Client Accounts</h2>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+                                    View all registered farmer and buyer accounts, contact details, addresses, and inquiry activity.
+                                </p>
+                            </div>
+                            <div class="card-actions">
+                                <input type="text" id="clientSearchInput" class="form-control"
+                                    placeholder="Search clients..." style="width: 220px; padding: 8px 14px;"
+                                    onkeyup="filterClients()">
+                                <button class="btn-secondary btn-sm" style="padding: 8px 14px; font-size: 0.88rem;"
+                                    onclick="loadClients()">
+                                    <i class="fa-solid fa-rotate"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Client</th>
+                                        <th>Phone</th>
+                                        <th>Location / Address</th>
+                                        <th>Inquiries</th>
+                                        <th>Registered On</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientsTableBody">
+                                    <tr>
+                                        <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading
+                                            registered clients...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: DATABASE & SYSTEM -->
                 <div id="tab-database" class="tab-content hidden">
                     <div class="card">
                         <div class="card-header">
@@ -445,15 +524,17 @@
                             required style="padding-left: 14px;">
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="modal-form-grid">
                         <div class="form-group">
                             <label for="prodCategory">Category *</label>
                             <select id="prodCategory" class="form-control" required style="padding-left: 14px;">
+                                <option value="Spices">Spices</option>
+                                <option value="Grains">Grains</option>
                                 <option value="Seeds">Seeds</option>
+                                <option value="Natural Produce">Natural Produce</option>
                                 <option value="Fertilizers">Fertilizers</option>
                                 <option value="Pesticides">Pesticides</option>
                                 <option value="Equipment">Equipment</option>
-                                <option value="Grains">Grains</option>
                                 <option value="Other">Other</option>
                             </select>
                         </div>
@@ -466,9 +547,22 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="prodImageUrl">Image URL</label>
-                        <input type="url" id="prodImageUrl" class="form-control"
-                            placeholder="https://images.unsplash.com/..." style="padding-left: 14px;">
+                        <label for="prodImageFile">Product Photo</label>
+                        <div class="photo-upload-box">
+                            <img id="prodImagePreview" src="../frontend/images/logo1.jpeg" alt="Product preview"
+                                class="photo-upload-preview"
+                                onerror="this.onerror=null;this.src='../frontend/images/logo1.jpeg'">
+                            <div class="photo-upload-controls">
+                                <label for="prodImageFile" class="btn-upload-photo">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Photo
+                                </label>
+                                <input type="file" id="prodImageFile" accept="image/jpeg,image/png,image/webp,image/gif"
+                                    class="hidden">
+                                <span id="prodUploadStatus" class="upload-status-text">JPG, PNG, WEBP, GIF (max 5 MB) &bull; Saves to Uploads/</span>
+                            </div>
+                        </div>
+                        <input type="text" id="prodImageUrl" class="form-control"
+                            placeholder="Uploads/product_...jpg or https://..." style="padding-left: 14px; margin-top: 8px;">
                     </div>
 
                     <div class="form-group">
@@ -514,7 +608,7 @@
                             placeholder="e.g. DevDhara Smart Drone Sprayer (16L)" required style="padding-left: 14px;">
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="modal-form-grid">
                         <div class="form-group">
                             <label for="machBadge">Badge / Feature Tag</label>
                             <input type="text" id="machBadge" class="form-control"
@@ -530,7 +624,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="modal-form-grid">
                         <div class="form-group">
                             <label for="machRentPrice">Daily Rental Rate (₹/day) *</label>
                             <input type="number" step="1" id="machRentPrice" class="form-control"
@@ -545,12 +639,24 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="machImageUrl">Image URL</label>
-                        <input type="url" id="machImageUrl" class="form-control"
-                            placeholder="https://images.unsplash.com/..." style="padding-left: 14px;">
+                        <label for="machImageFile">Machinery Photo</label>
+                        <div class="photo-upload-box">
+                            <img id="machImagePreview" src="../frontend/images/logo1.jpeg" alt="Machinery preview"
+                                class="photo-upload-preview"
+                                onerror="this.onerror=null;this.src='../frontend/images/logo1.jpeg'">
+                            <div class="photo-upload-controls">
+                                <label for="machImageFile" class="btn-upload-photo">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Photo
+                                </label>
+                                <input type="file" id="machImageFile" accept="image/jpeg,image/png,image/webp,image/gif"
+                                    class="hidden">
+                                <span id="machUploadStatus" class="upload-status-text">JPG, PNG, WEBP, GIF (max 5 MB) &bull; Saves to Uploads/</span>
+                            </div>
+                        </div>
+                        <input type="text" id="machImageUrl" class="form-control"
+                            placeholder="Uploads/machinery_...jpg or https://..." style="padding-left: 14px; margin-top: 8px;">
                         <small
-                            style="color: var(--text-muted); font-size: 0.78rem; display: block; margin-top: 4px;">Leave
-                            blank to use default farm machinery image.</small>
+                            style="color: var(--text-muted); font-size: 0.78rem; display: block; margin-top: 4px;">Upload a photo or paste an image URL. Leave blank to use default farm machinery image.</small>
                     </div>
 
                     <div class="form-group">
@@ -591,11 +697,30 @@
         </div>
     </div>
 
+    <!-- =========================================================
+         VIEW CLIENT DETAIL MODAL
+    ========================================================= -->
+    <div id="clientModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Registered Client Profile</h3>
+                <button class="modal-close-btn" onclick="closeClientModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="clientModalBody">
+                <!-- Client profile details inserted via JS -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary btn-sm" style="padding: 10px 18px;"
+                    onclick="closeClientModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="toast-container"></div>
 
     <!-- Admin Logic JavaScript with fallback -->
-    <script src="js/admin.js" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='admin/js/admin.js';}"></script>
+    <script src="js/admin.js?v=20261204" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='admin/js/admin.js?v=20261204';}"></script>
 </body>
 
 </html>

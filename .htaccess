@@ -1,79 +1,94 @@
 # ==============================================================================
-# DevDharaAgro - Production Security & Clean Routing Configuration
-# Optimized for Hostinger (LiteSpeed / Apache) & Local Development
+# DevDharaAgro - Production Security, SEO & Clean Routing Configuration
+# Compatible with Hostinger (LiteSpeed / Apache), XAMPP, & Subfolders
 # ==============================================================================
 
-# Ensure correct MIME types for CSS and JS
+# Standard directory index for subfolders (/admin/, /backend/) while root ^$ routes to frontend/index.html
+DirectoryIndex index.html index.php
+
+# Ensure correct MIME types for static assets & sitemaps
 <IfModule mod_mime.c>
     AddType text/css .css
     AddType application/javascript .js
+    AddType application/xml .xml
     AddType image/svg+xml .svg
     AddType image/jpeg .jpeg .jpg
     AddType image/png .png
     AddType image/webp .webp
 </IfModule>
 
+# Disable LiteSpeed stale page caching on Hostinger so updates reflect immediately
+<IfModule LiteSpeed>
+    CacheDisable public /
+</IfModule>
+
+# Enable GZIP compression for faster page loads (Core Web Vitals / SEO)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Cache images for 1 month, but always revalidate HTML/CSS/JS so updates reflect immediately
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
+
+# Security, SEO & fresh-asset headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "\.(html|htm|css|js)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
 # Disable directory browsing
 Options -Indexes
 
-# Block direct access to sensitive configuration and database storage files
+# Block direct access to sensitive configuration, docs, and data files
 <FilesMatch "\.(sql|json|lock|log|env|rar|zip|bak|md|git)$">
     Require all denied
 </FilesMatch>
 
 RewriteEngine On
 
-# 1. Block direct access to database folder and raw JSON data directory
-RewriteRule ^(database|backend/data) - [F,L,NC]
+# 1. Block direct web access to database scripts, raw JSON fallback storage, and script execution in Uploads/
+RewriteRule ^(database|backend/data)(/|$) - [F,L,NC]
+RewriteRule ^Uploads/.*\.(php[0-9]?|phtml|phar|sh|exe)$ - [F,L,NC]
 
-# 2. Exclude backend API requests from any frontend rewrites
-RewriteCond %{REQUEST_URI} ^/(devdharaagro/)?backend/api [NC]
-RewriteRule ^ - [L]
+# 2. Automatic SEO Crawling Routes (/sitemap.xml and /robots.txt)
+RewriteRule ^sitemap\.xml$ backend/api/sitemap.php [L,NC]
+RewriteRule ^robots\.txt$ backend/api/robots.php [L,NC]
 
-# 3. Direct pass-through for existing physical files and directories
+# 3. Root route -> frontend home page
+RewriteRule ^$ frontend/index.html [L]
+
+# 4. Clean page routes -> frontend/*.html
+RewriteRule ^index(\.html)?/?$ frontend/index.html [L,NC]
+RewriteRule ^products(\.html)?/?$ frontend/products.html [L,NC]
+RewriteRule ^consultation(\.html)?/?$ frontend/consultation.html [L,NC]
+RewriteRule ^machinery(\.html)?/?$ frontend/machinery.html [L,NC]
+RewriteRule ^account(\.html)?/?$ frontend/account.html [L,NC]
+
+# 5. Frontend asset routes -> frontend/{css,js,images}/
+RewriteRule ^css/(.*)$ frontend/css/$1 [L,NC]
+RewriteRule ^js/(.*)$ frontend/js/$1 [L,NC]
+RewriteRule ^images/(.*)$ frontend/images/$1 [L,NC]
+
+# 6. Direct pass-through for backend, frontend, admin, Uploads, and existing files/directories
+RewriteRule ^(backend|frontend|admin|Uploads)(/|$) - [L,NC]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# 4. Once rewritten to frontend or admin, stop rewriting (prevents LiteSpeed subrequest loops)
-RewriteRule ^(frontend|admin)/ - [L]
-
-# 5. Normalize /admin to /admin/
-RewriteCond %{REQUEST_URI} ^/(devdharaagro/)?admin$ [NC]
-RewriteCond %{REQUEST_URI} ^/(devdharaagro/)?
-RewriteRule ^admin$ /%1admin/ [R=301,L]
-
-# 6. Clean Page Routes - check root first, then frontend/
-RewriteRule ^products/?$ products.html [L,NC]
-RewriteRule ^consultation/?$ consultation.html [L,NC]
-RewriteRule ^machinery/?$ machinery.html [L,NC]
-RewriteRule ^account/?$ account.html [L,NC]
-
-# Also support if files are only in frontend/
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^products/?$ frontend/products.html [L,NC]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^consultation/?$ frontend/consultation.html [L,NC]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^machinery/?$ frontend/machinery.html [L,NC]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^account/?$ frontend/account.html [L,NC]
-
-# 7. Asset paths fallback to frontend/ if not present in root
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^css/(.*)$ frontend/css/$1 [L,NC]
-
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^js/(.*)$ frontend/js/$1 [L,NC]
-
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^images/(.*)$ frontend/images/$1 [L,NC]
-
-# 8. Root domain route
-RewriteRule ^$ index.html [L]
-
-# 9. Fallback for clean sub-routes to universal router index.php (NEVER route static assets)
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !\.(css|js|jpe?g|png|gif|svg|ico|webp|woff|woff2|ttf|eot|otf|map|json)$ [NC]
+# 7. Fallback for unknown non-asset routes to universal PHP router
+RewriteCond %{REQUEST_URI} !\.(css|js|jpe?g|png|gif|svg|ico|webp|woff|woff2|ttf|eot|otf|map|json|xml|txt)$ [NC]
 RewriteRule ^(.*)$ index.php [L,QSA]

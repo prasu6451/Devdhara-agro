@@ -3,25 +3,70 @@
 
 <head>
     <meta charset="UTF-8">
-    <!-- Base Route Handling for clean URLs & file manager shielding -->
+    <!-- Base Route Handling for clean URLs & any deployment folder -->
     <script>
         (function () {
             var p = window.location.pathname;
-            var b = '/';
-            if (p.indexOf('/devdharaagro/frontend') !== -1) {
-                b = '/devdharaagro/frontend/';
-            } else if (p.indexOf('/devdharaagro') !== -1) {
-                b = '/devdharaagro/';
-            } else if (p.indexOf('/frontend') !== -1) {
-                b = '/frontend/';
-            }
+            var b = p.replace(/\/frontend(\/.*)?$/i, '/')
+                     .replace(/\/(index|products|consultation|machinery|account)(\.html)?\/?$/i, '/');
+            if (!b.endsWith('/')) b += '/';
             document.write('<base href="' + b + '">');
         })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Organic Spices, Grains, Seeds &amp; Agro Products | DevDharaAgro</title>
     <meta name="description"
-        content="DevDharaAgro Products - Browse 100% certified organic seeds, bio-fertilizers, high-efficiency drip irrigation kits, and botanical pest protection.">
-    <title>Agro Products & Certified Organic Inputs | DevDharaAgro</title>
+        content="Browse farm-direct Indian spices and agro supplies from DevDharaAgro: Fresh &amp; dried ginger, Lakadong &amp; local turmeric (finger, powder, chips), King chilli (Bhut Jolokia), large cardamom, black pepper, long pepper, bay leaf, cinnamon, star anise, black rice, mustard, sesame, bamboo, broom grass, and organic seeds.">
+    <meta name="keywords"
+        content="Lakadong turmeric wholesale, Bhut Jolokia King chilli supplier, Assam black rice, fresh ginger, dried ginger sonth, large cardamom badi elaichi, Indian black pepper, long pepper pipli, Indian bay leaf tejpatta, cinnamon dalchini, star anise, mustard seeds, sesame seeds, broom grass, Assam bamboo, organic wheat seeds, DevDharaAgro">
+    <meta name="author" content="DevDharaAgro Private Limited">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0f291e">
+    <meta name="geo.region" content="IN-AS">
+    <meta name="geo.placename" content="Guwahati, Assam, India">
+    <link rel="icon" type="image/jpeg" href="images/logo1.jpeg">
+    <link rel="apple-touch-icon" href="images/logo1.jpeg">
+    <link rel="canonical" href="https://devdharaagro.com/products">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DevDharaAgro">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:url" content="https://devdharaagro.com/products">
+    <meta property="og:title" content="Agro Products, Northeast Indian Spices &amp; Organic Inputs | DevDharaAgro">
+    <meta property="og:description"
+        content="Direct wholesale &amp; retail inquiry catalog for Lakadong turmeric, King chilli, ginger, cardamom, black rice, black pepper, bay leaf, bamboo, and certified organic farming inputs.">
+    <meta property="og:image" content="https://devdharaagro.com/images/prod-fresh-turmeric.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Indian Organic Spices &amp; Agro Products | DevDharaAgro">
+    <meta name="twitter:description"
+        content="Lakadong turmeric, Bhut Jolokia, ginger, large cardamom, black rice, bay leaf, bamboo, and certified organic farm supplies.">
+    <meta name="twitter:image" content="https://devdharaagro.com/images/prod-fresh-turmeric.jpg">
+
+    <!-- Schema.org JSON-LD (CollectionPage & BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "name": "DevDharaAgro Products & Indian Spices Catalog",
+                "url": "https://devdharaagro.com/products",
+                "description": "Catalog of authentic Northeast Indian spices, grains, seeds, bamboo, broom grass, organic fertilizers, and irrigation equipment.",
+                "inLanguage": "en-IN"
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://devdharaagro.com/" },
+                    { "@type": "ListItem", "position": 2, "name": "Agro Products", "item": "https://devdharaagro.com/products" }
+                ]
+            }
+        ]
+    }
+    </script>
 
     <!-- Preconnect & Google Fonts (Non-blocking, fast CDN) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +76,8 @@
         rel="stylesheet">
 
     <!-- Premium Stylesheet with fallback for Hostinger & root deployment -->
-    <link rel="stylesheet" href="css/style.css"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='frontend/css/style.css';}else if(this.dataset.retry==1){this.dataset.retry=2;this.href='./css/style.css';}">
+    <link rel="stylesheet" href="frontend/css/style.css?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.href='css/style.css?v=20261204';}">
 
 </head>
 
@@ -142,36 +187,18 @@
 
                 <!-- Search & Filters Container -->
                 <div class="filter-search-container" style="margin-top: 24px;">
-                    
-<div class="flex w-full min-w-0 items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 transition focus-within:border-lime-600 focus-within:ring-2 focus-within:ring-lime-100">
-    <span class="inline-flex shrink-0 items-center justify-center text-gray-500">
-        <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-        >
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-    </span>
-
-    <input
-        type="text"
-        id="product-search"
-        placeholder="Search seeds, fertilizers, irrigation kits, pesticides..."
-        class="block w-full min-w-0 flex-1 border-0 bg-transparent py-3 text-sm text-gray-800 outline-none placeholder:text-gray-400 focus:ring-0"
-    />
-</div>
+                    <div class="search-box">
+                        <input type="text" id="product-search"
+                            placeholder="Search seeds, fertilizers, irrigation kits, pesticides..."
+                            aria-label="Search agricultural products">
+                    </div>
 
                     <div class="filter-tabs" id="product-filter-tabs">
                         <button type="button" class="filter-tab active" data-category="all">All Products</button>
-                        <button type="button" class="filter-tab" data-category="Seeds">Organic Seeds</button>
+                        <button type="button" class="filter-tab" data-category="Spices">Spices</button>
+                        <button type="button" class="filter-tab" data-category="Grains">Rice &amp; Grains</button>
+                        <button type="button" class="filter-tab" data-category="Seeds">Seeds</button>
+                        <button type="button" class="filter-tab" data-category="Natural Produce">Bamboo &amp; Natural</button>
                         <button type="button" class="filter-tab" data-category="Fertilizers">Bio-Fertilizers</button>
                         <button type="button" class="filter-tab" data-category="Equipment">Irrigation Kits</button>
                         <button type="button" class="filter-tab" data-category="Pesticides">Neem Protection</button>
@@ -323,8 +350,8 @@
                 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                     <a href="./#contact" class="btn-primary"
                         style="background: #dfb77e; color: #0f291e; font-weight: 700;">Request Bulk Quote</a>
-                    <a href="tel:+919876543210" class="btn-outline"
-                        style="color: #ffffff; border-color: rgba(255,255,255,0.4);"> Call Commercial Desk</a>
+                    <a href="tel:+918011044844" class="btn-outline"
+                        style="color: #ffffff; border-color: rgba(255,255,255,0.4);"> Call Commercial Desk (+91 80110 44844)</a>
                 </div>
             </div>
         </div>
@@ -366,7 +393,7 @@
                     </div>
                     <div class="form-group">
                         <label for="cart-phone">Phone Number *</label>
-                        <input type="tel" id="cart-phone" required placeholder="+91 98765 43210">
+                        <input type="tel" id="cart-phone" required placeholder="+91 80110 44844">
                     </div>
                 </div>
                 <div class="form-group">
@@ -405,7 +432,7 @@
                 </div>
                 <div class="auth-form-group">
                     <label for="cust-login-password">Password</label>
-                    <input type="password" id="cust-login-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    <input type="password" id="cust-login-password" placeholder="••••••••"
                         autocomplete="new-password" required>
                 </div>
                 <div id="login-error-alert" class="auth-alert-msg hidden"></div>
@@ -437,7 +464,7 @@
                     </div>
                     <div class="auth-form-group">
                         <label for="reg-phone">Phone Number *</label>
-                        <input type="tel" id="reg-phone" placeholder="9876543210" autocomplete="off" required>
+                        <input type="tel" id="reg-phone" placeholder="8011044844" autocomplete="off" required>
                     </div>
                 </div>
                 <div class="auth-form-group">
@@ -485,11 +512,11 @@
 
     <!-- Frontend Interactive Script with fallback -->
     <!-- Centralized Components (Navbar + Footer) — EDIT in js/components.js -->
-    <script src="js/components.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/components.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/components.js';}"></script>
+    <script src="frontend/js/components.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/components.js?v=20261204';}"></script>
     <!-- Frontend Interactive Scripts -->
-    <script src="js/app.js"
-        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='frontend/js/app.js';}else if(this.dataset.retry==1){this.dataset.retry=2;this.src='./js/app.js';}"></script>
+    <script src="frontend/js/app.js?v=20261204"
+        onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='js/app.js?v=20261204';}"></script>
 </body>
 
 </html>
